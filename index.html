@@ -43,6 +43,22 @@
 .orderSelectedBox{background:#f0f7ff;border:1px dashed #93c5fd;border-radius:14px;padding:10px;min-height:50px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .orderSlot{background:#fff;border:2px solid #bfdbfe;border-radius:10px;padding:6px 10px;font-weight:bold;font-size:13px;color:#1e3a5f}
 .orderSlot.placeholder{color:#94a3b8;font-weight:normal}
+.libCard{border:1px solid #dbe7f6;background:linear-gradient(180deg,#f7fbff,#fff);border-radius:18px;padding:14px;margin:12px 0}
+.libCard h4{margin:0 0 6px;color:var(--navy);font-size:15px}
+.libCard .meta{font-size:11px;color:var(--muted);margin-bottom:6px}
+.libCard .concepts{font-size:12px;color:#334155;background:#eef4ff;border-radius:10px;padding:8px 10px;margin:6px 0}
+.libCard .activity{font-size:12px;color:#1e3a5f;background:#f0faf4;border:1px solid #ccebd8;border-radius:10px;padding:8px 10px;margin:6px 0}
+.libCard .format{display:inline-block;background:#fff8df;border:1px solid #f1df9b;border-radius:99px;padding:3px 10px;font-size:11px;margin:4px 0}
+.libCard .actions{margin-top:8px;display:flex;gap:7px;flex-wrap:wrap}
+.libTopic{border:1px solid var(--line);border-radius:16px;background:#fff;padding:13px;margin:10px 0;box-shadow:0 4px 12px #0b1f3a08}
+.libTopic h5{margin:0 0 4px;color:var(--navy);font-size:14px}
+.libTopic .short{font-size:12px;color:#475569;margin:4px 0}
+.libTopic .tagRow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.libTopic .miniTag{background:#edf3ff;color:#2454a6;border-radius:99px;padding:2px 9px;font-size:10px}
+.libFilters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.libFilters .input,.libFilters .select{flex:1;min-width:140px;margin:0}
+.libCount{font-size:11px;color:var(--muted);margin:6px 0}
+.libBreadcrumb{font-size:11px;color:var(--muted);margin-bottom:8px}
 
 @media(min-width:620px){.hero{min-height:220px;padding:26px}.hero h1{font-size:29px}.mascot{font-size:90px}.tile{min-height:125px;padding:17px}.grid{gap:13px}.panel{padding:19px}.app{padding-left:18px;padding-right:18px}}
 @media print{body{background:#fff}.top,.nav,.back,.noPrint,.footer{display:none!important}.app{padding:0;max-width:none}.panel{display:none!important}.panel.active{display:block!important;box-shadow:none;border:0}.printOnly{display:block!important}}
@@ -69,7 +85,7 @@
   <div class="grid">
     <button class="tile blue" onclick="openPanel('lab')"><span class="emoji">🧪</span><b>آزمایشگاه کشف</b><small>آزمایش‌های مجازی و امن</small></button>
     <button class="tile green" onclick="openPanel('games')"><span class="emoji">🧩</span><b>سرزمین معماها</b><small>بازی و چالش علمی</small></button>
-    <button class="tile goldTile" onclick="openPanel('library')"><span class="emoji">📚</span><b>کتابخانه جابر</b><small>داستان و دانستنی</small></button>
+    <button class="tile goldTile" onclick="openPanel('library')"><span class="emoji">📚</span><b>کتابخانه جابر</b><small>موضوعات پژوهشی</small></button>
     <button class="tile purple" onclick="openPanel('awards')"><span class="emoji">🏆</span><b>تالار دستاوردها</b><small>نشان‌های یادگیری</small></button>
     <button class="tile cyan" onclick="openPanel('ideas')"><span class="emoji">💡</span><b>کارگاه ایده‌پردازی</b><small>پرسش و موضوع پژوهش</small></button>
     <button class="tile rose" onclick="openPanel('journal')"><span class="emoji">📒</span><b>دفتر پژوهشگر</b><small>ثبت و چاپ گزارش پروژه</small></button>
@@ -429,17 +445,8 @@
 <section class="panel" id="library">
   <button class="back" onclick="goHome()">← بازگشت به شهر</button>
   <h2>📚 کتابخانه جابر</h2>
-  <div class="story">
-    <h3>جابر بن حیان؛ نامی در تاریخ علم</h3>
-    <p>جابر بن حیان نامی شناخته‌شده در تاریخ علم است که در روایت‌های تاریخی با دانش کیمیا و پژوهش درباره مواد پیوند دارد. داستان دانشمندان به ما یاد می‌دهد که پرسیدن، مشاهده کردن و بررسی دقیق، بخش‌های مهم یادگیری هستند.</p>
-    <p>درباره زندگی و آثار منسوب به جابر بن حیان دیدگاه‌های تاریخی گوناگونی وجود دارد؛ بنابراین بهتر است درباره گذشته با دقت و پرسشگری مطالعه کنیم.</p>
-  </div>
-  <div class="story">
-    <h3>سه عادت یک پژوهشگر</h3>
-    <p>۱. خوب مشاهده می‌کند. ۲. سؤال روشن می‌پرسد. ۳. نتیجه را با شواهد بررسی می‌کند.</p>
-  </div>
-  <button class="btn secondary" onclick="awardOnce('read',5,'readFeedback','آفرین! مطالعه‌ات ثبت شد.')">این مطلب را خواندم</button>
-  <div class="feedback" id="readFeedback" aria-live="polite"></div>
+  <p>موضوعات پژوهشی پایه‌ات را کاوش کن. این موضوعات پیشنهادی‌اند؛ می‌توانی آن‌ها را تغییر بدهی، ترکیب کنی یا موضوع تازه‌ای طراحی کنی.</p>
+  <div id="libraryApp"></div>
 </section>
 
 <section class="panel" id="ideas">
@@ -567,7 +574,7 @@ function render(){
  $('teamSaved').innerHTML=state.team?`<b>برنامه گروه ذخیره‌شده:</b><br>${escapeHTML(state.team.project)}<br><span class="note">${escapeHTML(state.team.names.join('، '))}</span>`:'';
  $('fbSaved').innerHTML=state.feedbacks.length?`<div class="story">آخرین بازخورد ذخیره‌شده:<br>${escapeHTML(state.feedbacks[state.feedbacks.length-1].notice)}</div>`:'';
 }
-function openPanel(id){$('home').classList.add('hidden');$('homeHero').classList.add('hidden');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');if(id==='mission')newMission();if(id==='lab')renderLab();if(id==='games')newGame();if(id==='ideas')showIdeas();if(id==='journal')render();if(id==='profile')render();window.scrollTo({top:0,behavior:'smooth'})}
+function openPanel(id){$('home').classList.add('hidden');$('homeHero').classList.add('hidden');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');if(id==='mission')newMission();if(id==='lab')renderLab();if(id==='games')newGame();if(id==='ideas')showIdeas();if(id==='journal')render();if(id==='profile')render();if(id==='library')renderLibraryApp();window.scrollTo({top:0,behavior:'smooth'})}
 function goHome(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$('home').classList.remove('hidden');$('homeHero').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})}
 function awardOnce(id,points,feedbackId,message){const f=$(feedbackId);if(!state.done.includes(id)){state.done.push(id);state.score+=points;persist();f.textContent=message+` ${fa(points)} امتیاز گرفتی!`}else f.textContent='این فعالیت قبلاً در مسیر یادگیری‌ات ثبت شده است.'}
 function chooseGrade(btn,g){document.querySelectorAll('.gradeChoice').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');state.grade=g}
@@ -608,8 +615,402 @@ function renderGradeMission(){
  $('otherGradeMission').classList.toggle('hidden',isGradeOne||isGradeTwo||isGradeThree||isGradeFour||isGradeFive||isGradeSix);
 }
 
-let seedStageIndex=1;
-let seedWaterIndex=-1;
+/* ==================== کتابخانه جابر (Library) ==================== */
+const LIB_DATA = {
+  'دوم': {
+    name: 'پایه دوم',
+    available: true,
+    subjects: [
+      {
+        id: 'science',
+        name: 'علوم تجربی',
+        chapters: [
+          { id:'s1', title:'فصل ۱: زنگ علوم', page:'', topics:[
+            {title:'شناسایی و طبقه‌بندی اشیای پیرامون', desc:'بر اساس ویژگی‌های قابل تشخیص با حواس پنجگانه.', concepts:['حواس پنجگانه','طبقه‌بندی','ویژگی‌ها'], activity:'مشاهده و دسته‌بندی اشیای کلاس یا حیاط مدرسه.', format:'پوستر / جدول مقایسه‌ای'},
+            {title:'تفاوت مشاهده و حدس', desc:'بررسی پدیده‌های ساده و تشخیص تفاوت مشاهده با حدس.', concepts:['مشاهده','حدس','شواهد'], activity:'چند پدیده ساده را مشاهده کنید و بنویسید کدام بخش مشاهده و کدام حدس است.', format:'گزارش کوتاه / ارائه حضوری'},
+            {title:'جمع‌آوری و ثبت ویژگی‌های برگ، سنگ یا گل', desc:'تهیه جدول مقایسه‌ای از ویژگی‌های نمونه‌ها.', concepts:['ثبت مشاهده','جدول مقایسه‌ای'], activity:'چند برگ یا سنگ جمع کنید و ویژگی‌هایشان را در جدول بنویسید.', format:'روزنامه دیواری / پوستر'},
+            {title:'طراحی جعبه مشاهده', desc:'توصیف اشیا با حس لامسه بدون دیدن آن‌ها.', concepts:['حس لامسه','توصیف'], activity:'یک جعبه با چند شیء بسازید و از دوستتان بخواهید آن‌ها را با لمس توصیف کند.', format:'فعالیت عملی / فیلم کوتاه'}
+          ]},
+          { id:'s2', title:'فصل ۲: هوای سالم، آب سالم', page:'', topics:[
+            {title:'مقایسه نشانه‌های آلودگی هوا', desc:'در حیاط مدرسه، خیابان و فضای سبز.', concepts:['آلودگی هوا','مقایسه'], activity:'سه مکان را بررسی کنید و نشانه‌های آلودگی را یادداشت کنید.', format:'جدول / پوستر'},
+            {title:'طبقه‌بندی منابع آلودگی هوا', desc:'به طبیعی و انسانی.', concepts:['منابع آلودگی','طبقه‌بندی'], activity:'منابع آلودگی را در دو دسته طبیعی و انسانی قرار دهید.', format:'پوستر / ارائه حضوری'},
+            {title:'ساخت مدل نمایشی تصفیه آب', desc:'با شن و سنگ‌ریزه و بررسی تفاوت ظاهری آب.', concepts:['تصفیه آب','مدل‌سازی'], activity:'با بطری، شن و سنگ‌ریزه یک تصفیه‌گر ساده بسازید و آب گل‌آلود را عبور دهید.', format:'فعالیت عملی / فیلم'},
+            {title:'تحقیق درباره مراحل تصفیه و انتقال آب آشامیدنی', desc:'مراحل را از منابع معتبر جمع‌آوری کنید.', concepts:['آب آشامیدنی','تصفیه'], activity:'با کمک بزرگ‌تر درباره مسیر آب آشامیدنی تحقیق کنید.', format:'روزنامه دیواری / بروشور'},
+            {title:'بررسی روش‌های صرفه‌جویی آب', desc:'در خانه و مدرسه.', concepts:['صرفه‌جویی','مصرف آب'], activity:'راه‌های صرفه‌جویی را فهرست کنید و یک راه را در خانه اجرا کنید.', format:'پوستر / گزارش کوتاه'}
+          ]},
+          { id:'s3', title:'فصل ۳: زندگی ما و گردش زمین ۱', page:'', topics:[
+            {title:'ساخت مدل زمین و خورشید', desc:'برای نمایش شب و روز.', concepts:['شب و روز','مدل‌سازی'], activity:'با یک کره و چراغ‌قوه شب و روز را نمایش دهید.', format:'ماکت / فیلم کوتاه'},
+            {title:'اندازه‌گیری و ثبت طول سایه', desc:'در ساعت‌های مختلف روز.', concepts:['سایه','اندازه‌گیری'], activity:'در چند ساعت مختلف طول سایه یک میله را اندازه بگیرید و ثبت کنید.', format:'جدول / نمودار'},
+            {title:'ثبت دمای هوا در ساعت‌های مختلف روز', desc:'دما را اندازه‌گیری و مقایسه کنید.', concepts:['دما','ثبت داده'], activity:'دماسنج را در ساعت‌های مختلف بررسی کنید و دما را بنویسید.', format:'جدول / نمودار'},
+            {title:'مقایسه دمای خاک، سنگ و چمن', desc:'در شرایط مشابه.', concepts:['مقایسه','دما'], activity:'دمای سه سطح مختلف را در یک زمان اندازه بگیرید.', format:'جدول مقایسه‌ای'},
+            {title:'بررسی فعالیت انسان‌ها، جانوران و گیاهان در روز و شب', desc:'فعالیت‌های هر گروه را مقایسه کنید.', concepts:['روز و شب','فعالیت جانداران'], activity:'مشاهده کنید و بنویسید در روز و شب چه فعالیت‌هایی انجام می‌شود.', format:'پوستر / ارائه حضوری'}
+          ]},
+          { id:'s4', title:'فصل ۴: زندگی ما و گردش زمین ۲', page:'', topics:[
+            {title:'ساخت مدل حرکت زمین به دور خورشید', desc:'و ارتباط آن با فصل‌ها.', concepts:['فصل‌ها','حرکت زمین'], activity:'با یک کره و منبع نور حرکت زمین به دور خورشید را نمایش دهید.', format:'ماکت / فیلم'},
+            {title:'مقایسه تغییرات آب‌وهوا، لباس و فعالیت انسان در چهار فصل', desc:'تفاوت‌ها را جدول کنید.', concepts:['فصل‌ها','آب‌وهوا'], activity:'برای هر فصل آب‌وهوا، لباس و فعالیت‌ها را در جدول بنویسید.', format:'جدول / پوستر'},
+            {title:'بررسی میزان گرمای دریافتی سطوح در زمان‌های مختلف', desc:'سطوح مختلف را مقایسه کنید.', concepts:['گرما','سطح'], activity:'دمای سطوح مختلف را در آفتاب و سایه مقایسه کنید.', format:'جدول / گزارش کوتاه'},
+            {title:'طراحی بادنام', desc:'و ثبت جهت وزش باد.', concepts:['باد','بادنام'], activity:'یک بادنام ساده بسازید و جهت باد را در چند روز ثبت کنید.', format:'فعالیت عملی / جدول'},
+            {title:'معرفی کاربردهای باد در زندگی انسان', desc:'کاربردها را فهرست کنید.', concepts:['باد','کاربرد'], activity:'کاربردهای باد را جمع‌آوری و دسته‌بندی کنید.', format:'پوستر / بروشور'}
+          ]},
+          { id:'s5', title:'فصل ۵: صدا', page:'', topics:[
+            {title:'آزمایش ساده با کش و خط‌کش', desc:'مشاهده ارتباط لرزش و تولید صدا.', concepts:['لرزش','صدا'], activity:'با کش و خط‌کش لرزش و صدا را آزمایش کنید.', format:'فعالیت عملی / فیلم'},
+            {title:'دسته‌بندی صداهای محیط بر اساس نازکی و کلفتی', desc:'صداها را مقایسه کنید.', concepts:['نازکی','کلفتی','صدا'], activity:'چند صدای محیط را گوش کنید و دسته‌بندی کنید.', format:'جدول / ارائه حضوری'},
+            {title:'دسته‌بندی صداها بر اساس بلندی و کوتاهی', desc:'صداها را از این نظر مقایسه کنید.', concepts:['بلندی','کوتاهی','صدا'], activity:'صداهای مختلف را از نظر بلندی و کوتاهی دسته‌بندی کنید.', format:'جدول / پوستر'},
+            {title:'نمایش چگونگی انتقال صدا', desc:'انتقال صدا را نمایش دهید.', concepts:['انتقال صدا'], activity:'با یک رشته یا میله انتقال صدا را نمایش دهید.', format:'فیلم کوتاه / فعالیت عملی'},
+            {title:'شناسایی صداهای مزاحم مدرسه', desc:'و پیشنهاد راه کاهش آلودگی صوتی.', concepts:['آلودگی صوتی','راهکار'], activity:'صداهای مزاحم مدرسه را شناسایی و راهکار پیشنهاد دهید.', format:'پوستر / گزارش'}
+          ]},
+          { id:'s6', title:'فصل ۶: نور', page:'', topics:[
+            {title:'طبقه‌بندی منابع طبیعی و مصنوعی نور', desc:'منابع نور را دسته‌بندی کنید.', concepts:['منبع نور','طبقه‌بندی'], activity:'منابع نور را در دو دسته طبیعی و مصنوعی قرار دهید.', format:'جدول / پوستر'},
+            {title:'آزمایش عبور نور از مواد شفاف، نیمه‌شفاف و کدر', desc:'نور را از مواد مختلف عبور دهید.', concepts:['شفاف','نیمه‌شفاف','کدر'], activity:'نور چراغ‌قوه را از شیشه، کاغذ و مقوا عبور دهید و مشاهده کنید.', format:'فعالیت عملی / فیلم'},
+            {title:'بررسی تغییر اندازه سایه با تغییر فاصله منبع نور', desc:'رابطه فاصله و اندازه سایه را بررسی کنید.', concepts:['سایه','فاصله'], activity:'فاصله چراغ‌قوه را تغییر دهید و اندازه سایه را اندازه بگیرید.', format:'جدول / نمودار'},
+            {title:'نمایش تشکیل سایه با نور', desc:'تشکیل سایه را نمایش دهید.', concepts:['سایه','نور'], activity:'با یک شیء و منبع نور سایه بسازید و نمایش دهید.', format:'فیلم کوتاه / فعالیت عملی'},
+            {title:'ساخت مدل چراغ راهنمایی', desc:'و بررسی پیام‌رسانی با رنگ‌ها.', concepts:['چراغ راهنمایی','پیام‌رسانی'], activity:'با کاغذ رنگی یا لامپ کوچک یک چراغ راهنمایی بسازید.', format:'ماکت / فعالیت عملی'}
+          ]},
+          { id:'s7', title:'فصل ۷: منابع طبیعی', page:'', topics:[
+            {title:'شناسایی و طبقه‌بندی منابع طبیعی', desc:'منابع طبیعی را دسته‌بندی کنید.', concepts:['منابع طبیعی','طبقه‌بندی'], activity:'منابع طبیعی اطراف را شناسایی و دسته‌بندی کنید.', format:'پوستر / جدول'},
+            {title:'دسته‌بندی منابع تجدیدپذیر و تجدیدناپذیر', desc:'منابع را از این نظر دسته‌بندی کنید.', concepts:['تجدیدپذیر','تجدیدناپذیر'], activity:'منابع را در دو دسته قرار دهید و دلیل بیاورید.', format:'جدول / ارائه حضوری'},
+            {title:'بررسی مسیر تولید، مصرف و بازیافت بطری پلاستیکی', desc:'مسیر بطری را دنبال کنید.', concepts:['بازیافت','پلاستیک'], activity:'مسیر یک بطری پلاستیکی را از تولید تا بازیافت تحقیق کنید.', format:'روزنامه دیواری / بروشور'},
+            {title:'دسته‌بندی زباله‌های خشک', desc:'و ساخت وسایل کاربردی با مواد تمیز و بی‌خطر.', concepts:['زباله خشک','بازیافت','خلاقیت'], activity:'زباله‌های خشک تمیز را دسته‌بندی و با آن‌ها وسیله بسازید.', format:'فعالیت عملی / نمایشگاه'}
+          ]},
+          { id:'s8', title:'فصل ۸: بسازیم و لذت ببریم', page:'', topics:[
+            {title:'ساخت وسیله مرتب‌کردن مدادها', desc:'یک وسیله کاربردی بسازید.', concepts:['طراحی','ساخت'], activity:'با مواد ساده یک وسیله مرتب‌کردن مداد بسازید.', format:'ماکت / فعالیت عملی'},
+            {title:'طراحی وسیله انتقال کنترل‌شده آب', desc:'وسیله‌ای برای انتقال آب طراحی کنید.', concepts:['طراحی','انتقال آب'], activity:'یک وسیله ساده برای انتقال کنترل‌شده آب طراحی و بسازید.', format:'ماکت / فیلم'},
+            {title:'طراحی وسیله جابه‌جایی آسان کتاب‌ها', desc:'وسیله‌ای برای حمل آسان کتاب‌ها.', concepts:['طراحی','حمل کتاب'], activity:'وسیله‌ای برای جابه‌جایی آسان کتاب‌ها طراحی کنید.', format:'ماکت / فعالیت عملی'},
+            {title:'ساخت قایق با مواد مختلف', desc:'و مقایسه کارایی آن‌ها.', concepts:['شناوری','مقایسه'], activity:'با مواد مختلف قایق بسازید و کارایی آن‌ها را مقایسه کنید.', format:'فعالیت عملی / جدول مقایسه‌ای'}
+          ]},
+          { id:'s9', title:'فصل ۹: دانه‌ها', page:'', topics:[
+            {title:'مشاهده و طبقه‌بندی دانه‌ها', desc:'بر اساس شکل، اندازه، رنگ و بافت.', concepts:['دانه','طبقه‌بندی'], activity:'چند دانه مختلف را مشاهده و بر اساس ویژگی‌ها دسته‌بندی کنید.', format:'جدول / پوستر'},
+            {title:'ثبت مراحل جوانه‌زنی لوبیا یا عدس', desc:'مراحل را ثبت کنید.', concepts:['جوانه‌زنی','ثبت مراحل'], activity:'لوبیا یا عدس را بکارید و مراحل جوانه‌زنی را روزانه ثبت کنید.', format:'گزارش / فیلم کوتاه'},
+            {title:'بررسی نقش آب و شرایط محیط در جوانه‌زنی', desc:'شرایط مختلف را مقایسه کنید.', concepts:['آب','شرایط محیط','جوانه‌زنی'], activity:'دانه‌ها را در شرایط مختلف (با آب، بدون آب) قرار دهید و مقایسه کنید.', format:'جدول مقایسه‌ای / گزارش'},
+            {title:'بررسی پراکندگی دانه‌ها', desc:'با باد، آب و جانوران.', concepts:['پراکندگی','باد','آب','جانوران'], activity:'دانه‌هایی که با باد، آب یا جانوران پراکنده می‌شوند را جمع‌آوری و دسته‌بندی کنید.', format:'پوستر / ارائه حضوری'},
+            {title:'کاشت دانه و ثبت مراحل رشد گیاه', desc:'مراحل رشد را ثبت کنید.', concepts:['رشد گیاه','ثبت مشاهده'], activity:'یک دانه بکارید و مراحل رشد آن را در جدول ثبت کنید.', format:'گزارش / جدول'}
+          ]},
+          { id:'s10', title:'فصل ۱۰: جانوران', page:'', topics:[
+            {title:'طبقه‌بندی زیستگاه جانوران', desc:'زیستگاه‌ها را دسته‌بندی کنید.', concepts:['زیستگاه','طبقه‌بندی'], activity:'جانوران را بر اساس زیستگاهشان دسته‌بندی کنید.', format:'جدول / پوستر'},
+            {title:'مقایسه لانه‌ها و آشیانه‌ها', desc:'لانه‌ها را با هم مقایسه کنید.', concepts:['لانه','آشیانه','مقایسه'], activity:'چند لانه یا آشیانه را مشاهده و مقایسه کنید.', format:'جدول مقایسه‌ای / پوستر'},
+            {title:'بررسی نیازهای جانوران', desc:'نیازهای اولیه جانوران را بررسی کنید.', concepts:['نیازها','جانوران'], activity:'نیازهای یک جانور را فهرست کنید و درباره‌شان تحقیق کنید.', format:'پوستر / ارائه حضوری'},
+            {title:'نمایش تصویری مراحل رشد جانوران', desc:'مراحل رشد را نمایش دهید.', concepts:['رشد','جانوران'], activity:'مراحل رشد یک جانور را با تصویر یا نقاشی نمایش دهید.', format:'پوستر / پویانمایی'},
+            {title:'بررسی اثر تخریب زیستگاه و راه‌های حفاظت', desc:'اثر تخریب را بررسی کنید.', concepts:['تخریب زیستگاه','حفاظت'], activity:'درباره اثر تخریب زیستگاه تحقیق و راه‌های حفاظت را پیشنهاد دهید.', format:'روزنامه دیواری / بروشور'}
+          ]},
+          { id:'s11', title:'فصل ۱۱: زندگی انسان', page:'', topics:[
+            {title:'معرفی مراحل زندگی انسان', desc:'مراحل زندگی را معرفی کنید.', concepts:['مراحل زندگی','انسان'], activity:'مراحل زندگی انسان را با تصویر یا نقاشی نمایش دهید.', format:'پوستر / پویانمایی'},
+            {title:'مقایسه دندان‌های شیری و دائمی', desc:'دندان‌ها را مقایسه کنید.', concepts:['دندان شیری','دندان دائمی'], activity:'دندان‌های شیری و دائمی را از نظر تعداد و شکل مقایسه کنید.', format:'جدول مقایسه‌ای / پوستر'},
+            {title:'معرفی شیر و فرآورده‌های لبنی', desc:'فرآورده‌های لبنی را معرفی کنید.', concepts:['شیر','فرآورده‌های لبنی'], activity:'انواع فرآورده‌های لبنی را جمع‌آوری و معرفی کنید.', format:'پوستر / بروشور'},
+            {title:'بررسی نقش خواب، استراحت، فعالیت بدنی و بهداشت فردی در سلامت', desc:'نقش هرکدام را بررسی کنید.', concepts:['سلامت','خواب','فعالیت بدنی','بهداشت'], activity:'درباره نقش هرکدام تحقیق و یک برنامه روزانه سالم پیشنهاد دهید.', format:'پوستر / جدول برنامه'}
+          ]},
+          { id:'s12', title:'فصل ۱۲: مواد', page:'', topics:[
+            {title:'طبقه‌بندی مواد بر اساس سختی، نرمی، انعطاف‌پذیری، زبری و صافی', desc:'مواد را از این نظرها دسته‌بندی کنید.', concepts:['ویژگی مواد','طبقه‌بندی'], activity:'چند ماده مختلف را از نظر این ویژگی‌ها مقایسه و دسته‌بندی کنید.', format:'جدول / پوستر'},
+            {title:'دسته‌بندی مواد به جامد و مایع', desc:'مواد را به جامد و مایع تقسیم کنید.', concepts:['جامد','مایع'], activity:'مواد مختلف را در دو دسته جامد و مایع قرار دهید.', format:'جدول / ارائه حضوری'},
+            {title:'مشاهده تغییر حالت یخ', desc:'تغییر حالت یخ را مشاهده کنید.', concepts:['تغییر حالت','یخ'], activity:'یخ را در محیط قرار دهید و تغییر حالت آن را مشاهده و ثبت کنید.', format:'گزارش / فیلم کوتاه'},
+            {title:'بررسی تغییرات آب هنگام سردشدن', desc:'تغییرات آب را در سرما بررسی کنید.', concepts:['سردشدن','آب'], activity:'آب را در فریزر قرار دهید و تغییرات آن را ثبت کنید.', format:'گزارش / جدول'},
+            {title:'مقایسه سرعت آب‌شدن قطعات یخ هم‌اندازه', desc:'در محیط‌های مختلف.', concepts:['آب‌شدن','مقایسه'], activity:'قطعات یخ هم‌اندازه را در محیط‌های مختلف قرار دهید و زمان آب‌شدن را مقایسه کنید.', format:'جدول مقایسه‌ای / نمودار'}
+          ]},
+          { id:'s13', title:'فصل ۱۳: بعد از جشن', page:'', topics:[
+            {title:'بررسی حل‌شدن یا حل‌نشدن نمک، شکر، خاک و شن در آب', desc:'حل‌شدن مواد مختلف را بررسی کنید.', concepts:['حل‌شدن','محلول'], activity:'مواد مختلف را در آب بریزید و حل‌شدن آن‌ها را مشاهده کنید.', format:'جدول / گزارش'},
+            {title:'مقایسه توانایی آب و آب با مایع ظرف‌شویی در پاک‌کردن چربی', desc:'با رعایت ایمنی.', concepts:['چربی','پاک‌کنندگی','ایمنی'], activity:'با نظارت بزرگ‌تر، اثر آب و آب با مایع ظرف‌شویی را روی لکه چربی مقایسه کنید.', format:'فعالیت عملی / جدول مقایسه‌ای'},
+            {title:'بررسی نقش سرما در نگهداری مواد غذایی', desc:'نقش سرما را بررسی کنید.', concepts:['سرما','نگهداری غذا'], activity:'درباره نقش سرما در نگهداری مواد غذایی تحقیق کنید.', format:'پوستر / گزارش'},
+            {title:'جداسازی زباله‌های قابل بازیافت و غیرقابل بازیافت', desc:'زباله‌ها را دسته‌بندی کنید.', concepts:['بازیافت','دسته‌بندی زباله'], activity:'زباله‌های خشک را به قابل بازیافت و غیرقابل بازیافت تقسیم کنید.', format:'فعالیت عملی / پوستر'},
+            {title:'ساخت وسیله کاربردی با بسته‌بندی‌ها و مواد دورریختنی تمیز', desc:'با مواد دورریختنی وسیله بسازید.', concepts:['خلاقیت','بازیافت'], activity:'با مواد دورریختنی تمیز یک وسیله کاربردی بسازید.', format:'فعالیت عملی / نمایشگاه'}
+          ]},
+          { id:'s14', title:'فصل ۱۴: از گذشته تا آینده (نان)', page:'', topics:[
+            {title:'نمایش مراحل کاشت گندم تا پخت نان', desc:'مراحل را نمایش دهید.', concepts:['گندم','نان','مراحل تولید'], activity:'مراحل کاشت گندم تا پخت نان را با تصویر یا نقاشی نمایش دهید.', format:'پوستر / پویانمایی'},
+            {title:'مقایسه دانه‌های گندم', desc:'دانه‌های گندم را مقایسه کنید.', concepts:['گندم','مقایسه'], activity:'چند نوع دانه گندم را از نظر شکل و اندازه مقایسه کنید.', format:'جدول مقایسه‌ای'},
+            {title:'مقایسه ابزار آسیاب در گذشته و امروز', desc:'ابزارها را مقایسه کنید.', concepts:['آسیاب','گذشته و امروز'], activity:'درباره ابزار آسیاب در گذشته و امروز تحقیق و مقایسه کنید.', format:'جدول مقایسه‌ای / پوستر'},
+            {title:'مشاهده مراحل تهیه خمیر نان', desc:'مراحل تهیه خمیر را مشاهده کنید.', concepts:['خمیر','نان'], activity:'با نظارت بزرگ‌تر مراحل تهیه خمیر نان را مشاهده و ثبت کنید.', format:'گزارش / فیلم کوتاه'},
+            {title:'بررسی دورریز نان و پیشنهاد راهکار جلوگیری از اسراف', desc:'دورریز نان را بررسی کنید.', concepts:['اسراف','نان'], activity:'درباره دورریز نان تحقیق و راهکارهایی برای کاهش آن پیشنهاد دهید.', format:'پوستر / بروشور'}
+          ]}
+        ]
+      },
+      {
+        id: 'farsi',
+        name: 'فارسی',
+        chapters: [
+          { id:'f1', title:'درس ۱: کتابخانه کلاس ما', page:'', topics:[
+            {title:'دسته‌بندی کتاب‌های کلاس', desc:'بر اساس موضوع.', concepts:['دسته‌بندی','کتاب'], activity:'کتاب‌های کلاس را بر اساس موضوع دسته‌بندی کنید.', format:'جدول / پوستر'},
+            {title:'معرفی کتاب داستان و شخصیت‌ها و پیام آن', desc:'یک کتاب داستان را معرفی کنید.', concepts:['شخصیت','پیام داستان'], activity:'یک کتاب داستان بخوانید و شخصیت‌ها و پیام آن را معرفی کنید.', format:'ارائه حضوری / بروشور'},
+            {title:'نمایش مراحل تهیه کتاب', desc:'از نویسنده تا کتاب‌فروشی.', concepts:['تولید کتاب','نویسنده'], activity:'مراحل تهیه کتاب را با تصویر یا نقاشی نمایش دهید.', format:'پوستر / پویانمایی'},
+            {title:'نظرخواهی درباره علاقه به کتابخوانی', desc:'و نمایش نمودار.', concepts:['نظرخواهی','نمودار'], activity:'از همکلاسی‌ها درباره علاقه به کتابخوانی نظرخواهی کنید و نمودار بکشید.', format:'نمودار / جدول'},
+            {title:'معرفی منابع کسب اطلاعات', desc:'منابع اطلاعاتی را معرفی کنید.', concepts:['منابع اطلاعات','کتاب'], activity:'منابع کسب اطلاعات (کتاب، اینترنت، مصاحبه) را معرفی کنید.', format:'پوستر / ارائه حضوری'}
+          ]},
+          { id:'f2', title:'درس ۲: مسجد محله ما', page:'', topics:[
+            {title:'معرفی فعالیت‌های فرهنگی، آموزشی، عبادی و اجتماعی مسجد', desc:'فعالیت‌های مسجد را معرفی کنید.', concepts:['مسجد','فعالیت‌ها'], activity:'درباره فعالیت‌های مختلف مسجد محله تحقیق کنید.', format:'پوستر / بروشور'},
+            {title:'بررسی کمک‌رسانی و مشارکت مردم', desc:'مشارکت مردم در مسجد را بررسی کنید.', concepts:['مشارکت','کمک‌رسانی'], activity:'نمونه‌هایی از کمک‌رسانی مردم در مسجد را جمع‌آوری کنید.', format:'روزنامه دیواری / ارائه حضوری'},
+            {title:'معرفی آداب حضور در مسجد', desc:'آداب را معرفی کنید.', concepts:['آداب','مسجد'], activity:'آداب حضور در مسجد را فهرست و معرفی کنید.', format:'پوستر / بروشور'},
+            {title:'جمع‌آوری واژه‌های دارای پیشوند «با»', desc:'واژه‌های دارای پیشوند «با» را جمع‌آوری کنید.', concepts:['پیشوند','واژه‌سازی'], activity:'واژه‌های دارای پیشوند «با» را از متن درس جمع‌آوری کنید.', format:'جدول / پوستر'},
+            {title:'نمایش همکاری و همیاری مردم', desc:'همکاری مردم را نمایش دهید.', concepts:['همکاری','همیاری'], activity:'نمایش کوتاهی درباره همکاری و همیاری مردم اجرا کنید.', format:'نمایش / فیلم کوتاه'}
+          ]},
+          { id:'f3', title:'درس ۳: خرس کوچولو', page:'', topics:[
+            {title:'معرفی شستن دست‌ها، مسواک‌زدن و نظافت لباس', desc:'عادت‌های بهداشتی را معرفی کنید.', concepts:['بهداشت','عادت‌ها'], activity:'عادت‌های بهداشتی را معرفی و درباره اهمیت آن‌ها صحبت کنید.', format:'پوستر / بروشور'},
+            {title:'طراحی جدول تصویری عادت‌های بهداشتی', desc:'جدول تصویری طراحی کنید.', concepts:['جدول','عادت‌های بهداشتی'], activity:'یک جدول تصویری از عادت‌های بهداشتی روزانه طراحی کنید.', format:'جدول / پوستر'},
+            {title:'دسته‌بندی رفتارهای سالم و ناسالم', desc:'رفتارها را دسته‌بندی کنید.', concepts:['رفتار سالم','رفتار ناسالم'], activity:'رفتارهای سالم و ناسالم را در دو دسته قرار دهید.', format:'جدول / پوستر'},
+            {title:'جمع‌آوری واژه‌های دارای پیشوند «بی»', desc:'واژه‌های دارای پیشوند «بی» را جمع‌آوری کنید.', concepts:['پیشوند','واژه‌سازی'], activity:'واژه‌های دارای پیشوند «بی» را از متن درس جمع‌آوری کنید.', format:'جدول / پوستر'},
+            {title:'بررسی بهداشت کلاس و مدرسه', desc:'بهداشت کلاس و مدرسه را بررسی کنید.', concepts:['بهداشت','مدرسه'], activity:'وضعیت بهداشت کلاس و مدرسه را بررسی و پیشنهاد بهبود دهید.', format:'گزارش / پوستر'}
+          ]},
+          { id:'f4', title:'درس ۴: خرگوش‌ها', page:'', topics:[
+            {title:'معرفی نقش گوش در شنیدن و حفظ تعادل', desc:'نقش گوش را معرفی کنید.', concepts:['گوش','شنیدن','تعادل'], activity:'درباره نقش گوش در شنیدن و تعادل تحقیق کنید.', format:'پوستر / ارائه حضوری'},
+            {title:'دسته‌بندی رفتارهای مراقبتی و آسیب‌رسان به گوش', desc:'رفتارها را دسته‌بندی کنید.', concepts:['مراقبت از گوش','آسیب'], activity:'رفتارهای مراقبتی و آسیب‌رسان به گوش را دسته‌بندی کنید.', format:'جدول / پوستر'},
+            {title:'بررسی صداهای محیط', desc:'صداهای محیط را بررسی کنید.', concepts:['صدا','محیط'], activity:'صداهای مختلف محیط را گوش کنید و درباره آن‌ها صحبت کنید.', format:'جدول / گزارش'},
+            {title:'جمع‌آوری واژه‌های هم‌معنی', desc:'واژه‌های هم‌معنی را جمع‌آوری کنید.', concepts:['هم‌معنی','واژه'], activity:'واژه‌های هم‌معنی را از متن درس جمع‌آوری کنید.', format:'جدول / پوستر'},
+            {title:'شناسایی واژه‌های دارای تنوین', desc:'واژه‌های دارای تنوین را شناسایی کنید.', concepts:['تنوین','واژه'], activity:'واژه‌های دارای تنوین را در متن درس پیدا کنید.', format:'جدول / پوستر'}
+          ]},
+          { id:'f5', title:'درس ۵: چوپان درست‌کار', page:'', topics:[
+            {title:'داستان‌هایی درباره راستگویی و درستکاری', desc:'داستان‌هایی جمع‌آوری کنید.', concepts:['راستگویی','درستکاری'], activity:'داستان‌هایی درباره راستگویی و درستکاری جمع‌آوری و تعریف کنید.', format:'ارائه حضوری / بروشور'},
+            {title:'ضرب‌المثل‌های مربوط به راستگویی و امانت‌داری', desc:'ضرب‌المثل‌ها را جمع‌آوری کنید.', concepts:['ضرب‌المثل','راستگویی'], activity:'ضرب‌المثل‌های مربوط به راستگویی و امانت‌داری را جمع‌آوری کنید.', format:'پوستر / جدول'},
+            {title:'نمایش کوتاه درباره درستکاری', desc:'نمایش کوتاه اجرا کنید.', concepts:['نمایش','درستکاری'], activity:'یک نمایش کوتاه درباره درستکاری اجرا کنید.', format:'نمایش / فیلم کوتاه'},
+            {title:'جمع‌آوری واژه‌های متضاد', desc:'واژه‌های متضاد را جمع‌آوری کنید.', concepts:['متضاد','واژه'], activity:'واژه‌های متضاد را از متن درس جمع‌آوری کنید.', format:'جدول / پوستر'}
+          ]},
+          { id:'f6', title:'درس ۶: کوشا و نوشا', page:'', topics:[
+            {title:'معرفی افراد موفق و تلاش آن‌ها', desc:'افراد موفق را معرفی کنید.', concepts:['موفقیت','تلاش'], activity:'درباره افراد موفق و تلاش آن‌ها تحقیق کنید.', format:'پوستر / ارائه حضوری'},
+            {title:'ثبت یک مسئولیت روزانه در جدول هفتگی', desc:'مسئولیت روزانه را ثبت کنید.', concepts:['مسئولیت','جدول'], activity:'یک مسئولیت روزانه را در جدول هفتگی ثبت کنید.', format:'جدول / گزارش'},
+            {title:'بررسی مراحل یادگیری یک مهارت', desc:'مراحل یادگیری را بررسی کنید.', concepts:['یادگیری','مهارت'], activity:'مراحل یادگیری یک مهارت را بررسی و ثبت کنید.', format:'گزارش / جدول'},
+            {title:'جمع‌آوری واژه‌های هم‌خانواده', desc:'واژه‌های هم‌خانواده را جمع‌آوری کنید.', concepts:['هم‌خانواده','واژه'], activity:'واژه‌های هم‌خانواده را از متن درس جمع‌آوری کنید.', format:'جدول / پوستر'},
+            {title:'بازی آموزشی برای واژه‌های دارای «ه»', desc:'بازی آموزشی طراحی کنید.', concepts:['بازی','واژه'], activity:'یک بازی آموزشی برای واژه‌های دارای «ه» طراحی کنید.', format:'بازی / فعالیت عملی'}
+          ]},
+          { id:'f7', title:'درس ۷: دوستان ما', page:'', topics:[
+            {title:'معرفی خدمتگزاران جامعه', desc:'خدمتگزاران جامعه را معرفی کنید.', concepts:['خدمتگزاران','جامعه'], activity:'خدمتگزاران جامعه را معرفی و درباره نقش آن‌ها صحبت کنید.', format:'پوستر / ارائه حضوری'},
+            {title:'مصاحبه با یک فرد خدمتگزار', desc:'مصاحبه انجام دهید.', concepts:['مصاحبه','خدمتگزار'], activity:'با یک فرد خدمتگزار (مثلاً رفتگر، پرستار) مصاحبه کنید.', format:'گزارش / فیلم کوتاه'},
+            {title:'بررسی نقش مشاغل', desc:'نقش مشاغل مختلف را بررسی کنید.', concepts:['مشاغل','نقش'], activity:'نقش چند شغل مختلف را بررسی و معرفی کنید.', format:'جدول / پوستر'},
+            {title:'جمع‌آوری واژه‌های دارای پسوند «فروش»', desc:'واژه‌های دارای پسوند «فروش» را جمع‌آوری کنید.', concepts:['پسوند','واژه‌سازی'], activity:'واژه‌های دارای پسوند «فروش» را جمع‌آوری کنید.', format:'جدول / پوستر'},
+            {title:'بازی آموزشی ضمیرهای اشاره', desc:'بازی آموزشی طراحی کنید.', concepts:['ضمیر اشاره','بازی'], activity:'یک بازی آموزشی برای ضمیرهای اشاره طراحی کنید.', format:'بازی / فعالیت عملی'}
+          ]},
+          { id:'f8', title:'درس ۸: از همه مهربان‌تر', page:'', topics:[
+            {title:'جمع‌آوری نمونه‌های رفتار مهربانانه', desc:'نمونه‌ها را جمع‌آوری کنید.', concepts:['مهربانی','رفتار'], activity:'نمونه‌های رفتار مهربانانه را از اطراف جمع‌آوری کنید.', format:'پوستر / جدول'},
+            {title:'طراحی درخت کاغذی رفتارهای خوب', desc:'درخت کاغذی طراحی کنید.', concepts:['خلاقیت','رفتار خوب'], activity:'یک درخت کاغذی از رفتارهای خوب طراحی و بسازید.', format:'ماکت / فعالیت عملی'},
+            {title:'گفت‌وگو درباره دعا و نیایش', desc:'درباره دعا و نیایش گفت‌وگو کنید.', concepts:['دعا','نیایش'], activity:'درباره دعا و نیایش با همکلاسی‌ها گفت‌وگو کنید.', format:'گفت‌وگو / گزارش'},
+            {title:'پیشنهاد راه‌های کمک به دیگران', desc:'راه‌های کمک به دیگران را پیشنهاد دهید.', concepts:['کمک','پیشنهاد'], activity:'راه‌های کمک به دیگران را فهرست و پیشنهاد دهید.', format:'پوستر / بروشور'},
+            {title:'تهیه شجره‌نامه ساده خانواده', desc:'شجره‌نامه خانواده را تهیه کنید.', concepts:['شجره‌نامه','خانواده'], activity:'یک شجره‌نامه ساده از خانواده خود تهیه کنید.', format:'نقاشی / پوستر'}
+          ]},
+          { id:'f9', title:'درس ۹: زیارت', page:'', topics:[
+            {title:'معرفی بخش‌های حرم رضوی', desc:'بخش‌های حرم را معرفی کنید.', concepts:['حرم رضوی','بخش‌ها'], activity:'بخش‌های مختلف حرم رضوی را معرفی کنید.', format:'پوستر / بروشور'},
+            {title:'بررسی رفتارهای مناسب در مکان‌های مذهبی', desc:'رفتارهای مناسب را بررسی کنید.', concepts:['رفتار','مکان مذهبی'], activity:'رفتارهای مناسب در مکان‌های مذهبی را فهرست کنید.', format:'پوستر / جدول'},
+            {title:'معرفی کاشی‌کاری، آینه‌کاری و معماری', desc:'هنرهای معماری را معرفی کنید.', concepts:['کاشی‌کاری','آینه‌کاری','معماری'], activity:'درباره کاشی‌کاری، آینه‌کاری و معماری حرم تحقیق کنید.', format:'پوستر / ارائه حضوری'},
+            {title:'ساخت ماکت ساده حرم', desc:'ماکت حرم بسازید.', concepts:['ماکت','حرم'], activity:'با مواد ساده یک ماکت از حرم بسازید.', format:'ماکت / فعالیت عملی'}
+          ]},
+          { id:'f10', title:'درس ۱۰: هنرمند', page:'', topics:[
+            {title:'طبقه‌بندی نمونه‌های هنر', desc:'نمونه‌های هنر را دسته‌بندی کنید.', concepts:['هنر','طبقه‌بندی'], activity:'نمونه‌های مختلف هنر (نقاشی، خطاطی، سفالگری) را دسته‌بندی کنید.', format:'جدول / پوستر'},
+            {title:'مصاحبه با هنرمند محلی', desc:'با هنرمند محلی مصاحبه کنید.', concepts:['مصاحبه','هنرمند'], activity:'با یک هنرمند محلی مصاحبه کنید.', format:'گزارش / فیلم کوتاه'},
+            {title:'معرفی ابزارهای هنرهای مختلف', desc:'ابزارهای هنری را معرفی کنید.', concepts:['ابزار','هنر'], activity:'ابزارهای هنرهای مختلف را جمع‌آوری و معرفی کنید.', format:'جدول / پوستر'},
+            {title:'ساخت اثر هنری با مواد بازیافتی تمیز', desc:'با مواد بازیافتی اثر هنری بسازید.', concepts:['بازیافت','خلاقیت هنری'], activity:'با مواد بازیافتی تمیز یک اثر هنری بسازید.', format:'فعالیت عملی / نمایشگاه'},
+            {title:'معرفی مراحل ساخت اثر هنری', desc:'مراحل ساخت را معرفی کنید.', concepts:['مراحل ساخت','اثر هنری'], activity:'مراحل ساخت یک اثر هنری را معرفی کنید.', format:'پوستر / ارائه حضوری'}
+          ]},
+          { id:'f11', title:'درس ۱۱: درس آزاد', page:'', topics:[
+            {title:'جمع‌آوری واژه‌ها و اصطلاحات بومی', desc:'واژه‌ها و اصطلاحات محلی را جمع‌آوری کنید.', concepts:['واژه بومی','اصطلاحات'], activity:'واژه‌ها و اصطلاحات بومی منطقه خود را جمع‌آوری کنید.', format:'جدول / پوستر'},
+            {title:'معرفی پوشش سنتی منطقه', desc:'پوشش سنتی را معرفی کنید.', concepts:['پوشش سنتی','فرهنگ'], activity:'پوشش سنتی منطقه خود را معرفی کنید.', format:'پوستر / ارائه حضوری'},
+            {title:'معرفی غذاهای محلی', desc:'غذاهای محلی را معرفی کنید.', concepts:['غذا','فرهنگ محلی'], activity:'غذاهای محلی منطقه خود را معرفی کنید.', format:'بروشور / ارائه حضوری'},
+            {title:'مصاحبه درباره بازی‌های گذشته', desc:'درباره بازی‌های قدیمی مصاحبه کنید.', concepts:['بازی','مصاحبه'], activity:'با بزرگ‌ترها درباره بازی‌های گذشته مصاحبه کنید.', format:'گزارش / فیلم کوتاه'},
+            {title:'بازنویسی داستان‌های محلی', desc:'داستان‌های محلی را بازنویسی کنید.', concepts:['داستان محلی','بازنویسی'], activity:'یک داستان محلی را به زبان خودتان بازنویسی کنید.', format:'نوشته / ارائه حضوری'}
+          ]},
+          { id:'f12', title:'درس ۱۲: فردوسی', page:'', topics:[
+            {title:'معرفی زندگی فردوسی و خدمات او به زبان فارسی', desc:'زندگی و خدمات فردوسی را معرفی کنید.', concepts:['فردوسی','زبان فارسی'], activity:'درباره زندگی فردوسی و خدمات او به زبان فارسی تحقیق کنید.', format:'پوستر / ارائه حضوری'},
+            {title:'بازگویی داستان‌های ساده شاهنامه', desc:'داستان‌های شاهنامه را بازگو کنید.', concepts:['شاهنامه','داستان'], activity:'یک داستان ساده از شاهنامه را بازگو کنید.', format:'ارائه حضوری / فیلم کوتاه'},
+            {title:'مقایسه ویژگی‌های اخلاقی شخصیت‌ها', desc:'ویژگی‌های اخلاقی شخصیت‌ها را مقایسه کنید.', concepts:['ویژگی اخلاقی','شخصیت'], activity:'ویژگی‌های اخلاقی دو شخصیت داستان را مقایسه کنید.', format:'جدول مقایسه‌ای / پوستر'},
+            {title:'جمع‌آوری صفت‌های دارای «تر» و «ترین»', desc:'صفت‌های برتر و برترین را جمع‌آوری کنید.', concepts:['صفت','تر','ترین'], activity:'صفت‌های دارای «تر» و «ترین» را از متن درس جمع‌آوری کنید.', format:'جدول / پوستر'}
+          ]}
+        ]
+      }
+    ]
+  },
+  'اول': { name:'پایه اول', available:false },
+  'سوم': { name:'پایه سوم', available:false },
+  'چهارم': { name:'پایه چهارم', available:false },
+  'پنجم': { name:'پایه پنجم', available:false },
+  'ششم': { name:'پایه ششم', available:false }
+};
+
+let libState = {
+  grade: null,
+  subject: null,
+  chapter: null,
+  search: '',
+  filterSubject: '',
+  filterChapter: ''
+};
+
+function renderLibraryApp(){
+  const host = $('libraryApp');
+  if(!host) return;
+  if(!libState.grade){
+    renderLibraryGrades(host);
+    return;
+  }
+  if(!libState.subject){
+    renderLibrarySubjects(host);
+    return;
+  }
+  if(!libState.chapter){
+    renderLibraryChapters(host);
+    return;
+  }
+  renderLibraryTopics(host);
+}
+
+function renderLibraryGrades(host){
+  const grades = ['اول','دوم','سوم','چهارم','پنجم','ششم'];
+  let html = `<div class="libBreadcrumb">انتخاب پایه</div>`;
+  html += `<div class="grid">`;
+  grades.forEach(g => {
+    const info = LIB_DATA[g];
+    const available = info && info.available;
+    html += `<button class="tile ${available?'green':''}" onclick="${available?`libPickGrade('${g}')`:`libNotAvailable('${g}')`}" ${available?'':'disabled'}>
+      <span class="emoji">${available?'📖':'🔒'}</span>
+      <b>${info?info.name:'پایه '+g}</b>
+      <small>${available?'موضوعات پژوهشی فعال':'به‌زودی'}</small>
+    </button>`;
+  });
+  html += `</div>`;
+  html += `<div class="safe">محتوای پایه دوم فعال است. پایه‌های دیگر به‌زودی اضافه می‌شوند.</div>`;
+  host.innerHTML = html;
+}
+
+function libPickGrade(g){
+  libState = {grade:g, subject:null, chapter:null, search:'', filterSubject:'', filterChapter:''};
+  renderLibraryApp();
+}
+function libNotAvailable(g){
+  alert('محتوای این پایه به‌زودی اضافه می‌شود.');
+}
+
+function renderLibrarySubjects(host){
+  const info = LIB_DATA[libState.grade];
+  if(!info || !info.available){
+    host.innerHTML = `<div class="empty">محتوای این پایه به‌زودی اضافه می‌شود.</div>
+      <div class="toolbar"><button class="btn secondary small" onclick="libBackToGrades()">بازگشت به انتخاب پایه</button></div>`;
+    return;
+  }
+  let html = `<div class="libBreadcrumb"><a href="#" onclick="libBackToGrades();return false;">پایه‌ها</a> / انتخاب درس</div>`;
+  html += `<div class="grid">`;
+  info.subjects.forEach(s => {
+    html += `<button class="tile blue" onclick="libPickSubject('${s.id}')">
+      <span class="emoji">${s.id==='science'?'🔬':'📝'}</span>
+      <b>${escapeHTML(s.name)}</b>
+      <small>${s.chapters.length} فصل / درس</small>
+    </button>`;
+  });
+  html += `</div>`;
+  html += `<div class="toolbar"><button class="btn secondary small" onclick="libBackToGrades()">بازگشت به انتخاب پایه</button></div>`;
+  host.innerHTML = html;
+}
+
+function libPickSubject(sid){
+  libState.subject = sid;
+  libState.chapter = null;
+  libState.filterChapter = '';
+  libState.search = '';
+  renderLibraryApp();
+}
+
+function renderLibraryChapters(host){
+  const info = LIB_DATA[libState.grade];
+  const subject = info.subjects.find(s=>s.id===libState.subject);
+  if(!subject){
+    host.innerHTML = `<div class="empty">درس یافت نشد.</div>`;
+    return;
+  }
+  let html = `<div class="libBreadcrumb"><a href="#" onclick="libBackToGrades();return false;">پایه‌ها</a> / <a href="#" onclick="libBackToSubjects();return false;">${escapeHTML(subject.name)}</a> / انتخاب فصل</div>`;
+  html += `<div class="libFilters">
+    <input class="input" placeholder="جست‌وجوی فصل..." oninput="libSearchChapters(this.value)" value="${escapeHTML(libState.search)}">
+  </div>`;
+  const q = libState.search.trim().toLowerCase();
+  const chapters = subject.chapters.filter(ch => !q || ch.title.toLowerCase().includes(q));
+  html += `<div class="libCount">${fa(chapters.length)} فصل / درس</div>`;
+  chapters.forEach(ch => {
+    html += `<div class="libCard">
+      <h4>${escapeHTML(ch.title)}</h4>
+      ${ch.page?`<div class="meta">صفحه: ${fa(ch.page)}</div>`:''}
+      <div class="actions">
+        <button class="btn small" onclick="libPickChapter('${ch.id}')">مشاهده موضوعات (${fa(ch.topics.length)})</button>
+      </div>
+    </div>`;
+  });
+  html += `<div class="toolbar"><button class="btn secondary small" onclick="libBackToSubjects()">بازگشت به دروس</button></div>`;
+  host.innerHTML = html;
+}
+
+function libSearchChapters(q){ libState.search = q; renderLibraryApp(); }
+function libBackToSubjects(){ libState.subject=null; libState.chapter=null; renderLibraryApp(); }
+function libBackToGrades(){ libState.grade=null; libState.subject=null; libState.chapter=null; renderLibraryApp(); }
+
+function libPickChapter(cid){
+  libState.chapter = cid;
+  renderLibraryApp();
+}
+
+function renderLibraryTopics(host){
+  const info = LIB_DATA[libState.grade];
+  const subject = info.subjects.find(s=>s.id===libState.subject);
+  const chapter = subject.chapters.find(c=>c.id===libState.chapter);
+  if(!chapter){
+    host.innerHTML = `<div class="empty">فصل یافت نشد.</div>`;
+    return;
+  }
+  let html = `<div class="libBreadcrumb"><a href="#" onclick="libBackToGrades();return false;">پایه‌ها</a> / <a href="#" onclick="libBackToSubjects();return false;">${escapeHTML(subject.name)}</a> / <a href="#" onclick="libBackToChapters();return false;">${escapeHTML(chapter.title)}</a></div>`;
+  html += `<h3>${escapeHTML(chapter.title)}</h3>`;
+  html += `<div class="libFilters">
+    <input class="input" placeholder="جست‌وجوی موضوع..." oninput="libSearchTopics(this.value)" value="${escapeHTML(libState.search)}">
+    <select class="select" onchange="libFilterSubjectChange(this.value)">
+      <option value="">همه درس‌ها</option>
+      ${info.subjects.map(s=>`<option value="${s.id}" ${libState.filterSubject===s.id?'selected':''}>${escapeHTML(s.name)}</option>`).join('')}
+    </select>
+  </div>`;
+  let topics = chapter.topics;
+  const q = libState.search.trim().toLowerCase();
+  if(q) topics = topics.filter(t => t.title.toLowerCase().includes(q) || (t.desc&&t.desc.toLowerCase().includes(q)));
+  html += `<div class="libCount">${fa(topics.length)} موضوع پژوهشی</div>`;
+  if(topics.length===0){
+    html += `<div class="empty">موضوعی با این جست‌وجو یافت نشد.</div>`;
+  }
+  topics.forEach((t, idx) => {
+    const topicId = `lib_${libState.grade}_${libState.subject}_${libState.chapter}_${idx}`;
+    html += `<div class="libTopic" id="${topicId}">
+      <h5>${escapeHTML(t.title)}</h5>
+      <div class="short">${escapeHTML(t.desc)}</div>
+      <div class="tagRow">${(t.concepts||[]).map(c=>`<span class="miniTag">${escapeHTML(c)}</span>`).join('')}</div>
+      <div class="activity"><b>پیشنهاد فعالیت:</b> ${escapeHTML(t.activity)}</div>
+      <div class="format">قالب پیشنهادی: ${escapeHTML(t.format||'—')}</div>
+      <div class="actions">
+        <button class="btn small" onclick="libAddToJournal('${topicId}')">افزودن به دفتر پژوهشگر</button>
+      </div>
+    </div>`;
+  });
+  html += `<div class="toolbar"><button class="btn secondary small" onclick="libBackToChapters()">بازگشت به فصل‌ها</button></div>`;
+  host.innerHTML = html;
+}
+
+function libBackToChapters(){ libState.chapter=null; renderLibraryApp(); }
+function libSearchTopics(q){ libState.search=q; renderLibraryApp(); }
+function libFilterSubjectChange(v){ libState.filterSubject=v; renderLibraryApp(); }
+
+function libAddToJournal(topicId){
+  // topicId: lib_grade_subject_chapter_idx
+  const parts = topicId.split('_');
+  const grade = parts[1], sid = parts[2], cid = parts[3], idx = Number(parts[4]);
+  const info = LIB_DATA[grade];
+  if(!info) return;
+  const subject = info.subjects.find(s=>s.id===sid);
+  if(!subject) return;
+  const chapter = subject.chapters.find(c=>c.id===cid);
+  if(!chapter || !chapter.topics[idx]) return;
+  const t = chapter.topics[idx];
+  // fill report form
+  const titleEl = $('reportTitle');
+  const goalEl = $('reportGoal');
+  const qEl = $('reportQuestion');
+  const methodEl = $('reportMethod');
+  const matEl = $('reportMaterials');
+  const resEl = $('reportResult');
+  if(titleEl) titleEl.value = t.title.slice(0,100);
+  if(goalEl) goalEl.value = (t.desc||'') + ' (هدف: یادگیری درباره ' + t.title + ')';
+  if(qEl) qEl.value = 'درباره ' + t.title + ' چه می‌خواهم بفهمم؟';
+  if(methodEl) methodEl.value = (t.activity||'') + '\nمفاهیم: ' + (t.concepts||[]).join('، ');
+  if(matEl) matEl.value = 'مواد و ابزار لازم برای فعالیت: ' + (t.activity||'');
+  if(resEl) resEl.value = '';
+  // scroll to journal
+  openPanel('journal');
+  $('reportFeedback').textContent = 'موضوع «' + t.title + '» به فرم دفتر پژوهشگر اضافه شد. می‌توانی اطلاعات را ویرایش کنی و سپس ذخیره کنی.';
+}
+
+/* ==================== پایان کتابخانه ==================== */
+
 function showNextSeedStage(){
  if(seedStageIndex>=4){$('seedNextStageBtn').disabled=true;return}
  seedStageIndex++;
@@ -624,6 +1025,9 @@ function showNextSeedStage(){
   $('seedObservationFeedback').textContent='آفرین! همه مراحل رشد دانه را دیدی.';
  }
 }
+
+let seedStageIndex=1;
+let seedWaterIndex=-1;
 function answerSeedWater(i){
  const btns=$('seedWaterAnswers').querySelectorAll('button');
  btns.forEach(b=>b.classList.remove('correct','wrong'));
