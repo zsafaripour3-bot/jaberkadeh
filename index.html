@@ -19,6 +19,16 @@
 .gradeOneBox .select,.gradeOneBox .area{font-size:15px;padding:12px}
 .gradeOneBox .answer{font-size:14px;padding:12px}
 .gradeOneBox .stepTag{font-size:11px;padding:4px 11px}
+.magnetItem{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #d8e3f2;background:#fff;border-radius:12px;padding:11px 12px;margin:7px 0;text-align:right;color:var(--ink);font-size:14px;font-weight:bold}
+.magnetItem .emoji{font-size:24px}
+.magnetItem.attracted{background:#e8f8ee;border-color:#76c99a;color:#23613b}
+.magnetItem.notAttracted{background:#fff0ef;border-color:#f0a29b;color:#a52c24}
+.magnetItem:disabled{opacity:1}
+.gradeTwoBox .label{font-size:14px}
+.gradeTwoBox .select,.gradeTwoBox .area{font-size:15px;padding:12px}
+.gradeTwoBox .answer{font-size:14px;padding:12px}
+.gradeTwoBox .stepTag{font-size:11px;padding:4px 11px}
+.gradeTwoBox .observationChoice{font-size:14px;padding:12px}
 
 @media(min-width:620px){.hero{min-height:220px;padding:26px}.hero h1{font-size:29px}.mascot{font-size:90px}.tile{min-height:125px;padding:17px}.grid{gap:13px}.panel{padding:19px}.app{padding-left:18px;padding-right:18px}}
 @media print{body{background:#fff}.top,.nav,.back,.noPrint,.footer{display:none!important}.app{padding:0;max-width:none}.panel{display:none!important}.panel.active{display:block!important;box-shadow:none;border:0}.printOnly{display:block!important}}
@@ -153,6 +163,57 @@
       <button class="btn secondary small" type="button" onclick="resetSeedMission()">شروع دوباره</button>
     </div>
     <div class="safe">این بخش یک شبیه‌سازی ذهنی است. برای کاشتن دانه واقعی از معلم یا بزرگ‌تر کمک بگیر.</div>
+  </div>
+
+  <div class="missionBox hidden gradeTwoBox" id="gradeTwoMission">
+    <span class="stepTag">مأموریت ویژه پایه دوم · ۱</span>
+    <h3>🧲 راز آهن‌ربا</h3>
+    <p><b>پیام اندیشک:</b> سلام کاوشگر کوچولو! من یک آهن‌ربای جادویی پیدا کرده‌ام! بیا کشف کنیم چه چیزهایی جذب آهن‌ربا می‌شوند.</p>
+    <div class="story"><b>داستان کوتاه</b><p>اندیشک در آزمایشگاه چند وسیله پیدا کرده است. او می‌خواهد بفهمد کدام وسیله‌ها به آهن‌ربا جذب می‌شوند. بیا به او کمک کنیم!</p></div>
+    <div class="story"><b>هدف یادگیری</b><p>آشنایی با خاصیت جذب‌کنندگی آهن‌ربا و تشخیص تفاوت اجسام آهنی و غیرفلزی.</p></div>
+
+    <span class="stepTag">گام اول · پیش‌بینی</span>
+    <label class="label">فکر می‌کنی آهن‌ربا کدام وسیله‌ها را جذب می‌کند؟ (می‌توانی چند مورد انتخاب کنی)</label>
+    <div id="magnetPredictionChoices">
+      <button type="button" class="observationChoice" data-value="گیره کاغذ آهنی" onclick="toggleMagnetPrediction(this)">📎 گیره کاغذ آهنی</button>
+      <button type="button" class="observationChoice" data-value="پاک‌کن" onclick="toggleMagnetPrediction(this)">🧽 پاک‌کن</button>
+      <button type="button" class="observationChoice" data-value="تکه چوب" onclick="toggleMagnetPrediction(this)">🪵 تکه چوب</button>
+    </div>
+    <div class="feedback" id="magnetPredictionFeedback" aria-live="polite"></div>
+    <label class="label" for="magnetReason">چرا این پیش‌بینی را کردی؟</label>
+    <textarea class="area" id="magnetReason" maxlength="300" placeholder="فکر می‌کنم چون..."></textarea>
+
+    <span class="stepTag">گام دوم · مشاهده شبیه‌سازی</span>
+    <p>آهن‌ربا را به هر وسیله نزدیک کن! روی هر وسیله بزن تا نتیجه را ببینی.</p>
+    <div id="magnetObservationItems">
+      <button type="button" class="magnetItem" data-item="گیره کاغذ آهنی" data-attracted="true" onclick="observeMagnetItem(this)"><span class="emoji">📎</span> گیره کاغذ آهنی</button>
+      <button type="button" class="magnetItem" data-item="میخ آهنی" data-attracted="true" onclick="observeMagnetItem(this)"><span class="emoji">🔩</span> میخ آهنی</button>
+      <button type="button" class="magnetItem" data-item="پاک‌کن" data-attracted="false" onclick="observeMagnetItem(this)"><span class="emoji">🧽</span> پاک‌کن</button>
+      <button type="button" class="magnetItem" data-item="تکه چوب" data-attracted="false" onclick="observeMagnetItem(this)"><span class="emoji">🪵</span> تکه چوب</button>
+      <button type="button" class="magnetItem" data-item="تکه پلاستیک" data-attracted="false" onclick="observeMagnetItem(this)"><span class="emoji">🧴</span> تکه پلاستیک</button>
+    </div>
+    <div class="feedback" id="magnetObservationFeedback" aria-live="polite"></div>
+    <div class="story"><b>توضیح علمی ساده</b><p>آهن‌ربا بعضی مواد مانند آهن را جذب می‌کند؛ اما همه فلزها و همه اجسام را جذب نمی‌کند.</p></div>
+
+    <span class="stepTag">گام سوم · پرسش تعاملی</span>
+    <p><b>کدام وسیله به آهن‌ربا جذب می‌شود؟</b></p>
+    <div class="answers" id="magnetQuestionAnswers">
+      <button class="answer" onclick="answerMagnetQuestion(0)">گیره کاغذ آهنی</button>
+      <button class="answer" onclick="answerMagnetQuestion(1)">پاک‌کن</button>
+      <button class="answer" onclick="answerMagnetQuestion(2)">چوب</button>
+    </div>
+    <div class="feedback" id="magnetQuestionFeedback" aria-live="polite"></div>
+
+    <span class="stepTag">گام چهارم · نتیجه‌گیری</span>
+    <label class="label" for="magnetConclusion">جمله را کامل کن:</label>
+    <p style="font-size:14px;color:var(--navy);font-weight:bold">امروز فهمیدم آهن‌ربا می‌تواند ........ را جذب کند.</p>
+    <textarea class="area" id="magnetConclusion" maxlength="300" placeholder="مثلاً: اجسام آهنی"></textarea>
+
+    <div class="toolbar">
+      <button class="btn" type="button" onclick="saveMagnetMission()">ثبت در دفتر پژوهش</button>
+      <button class="btn secondary small" type="button" onclick="resetMagnetMission()">شروع دوباره</button>
+    </div>
+    <div class="safe">این بخش یک شبیه‌سازی ذهنی است. برای آزمایش واقعی با آهن‌ربا از معلم یا بزرگ‌تر کمک بگیر و آهن‌ربا را از کارت‌های بانکی، گوشی و رایانه دور نگه دار.</div>
   </div>
 
   <div class="missionBox hidden" id="gradeFourMission">
@@ -415,7 +476,7 @@ function render(){
  $('gradeHome').textContent=state.grade?`پایه ${state.grade} ابتدایی`:'پایه انتخاب نشده';
  $('profileSummary').textContent=state.name?`${state.name} | پایه ${state.grade}`:'نام مستعار و پایه‌ات را انتخاب کن.';
  $('studentName').value=state.name||'';$('grade').value=state.grade||'چهارم';
- const badges=[];if(state.done.includes('mission'))badges.push('🔬 نشان پرسشگر');if(state.done.includes('lab'))badges.push('🧪 نشان کاوشگر');if(state.done.includes('seed'))badges.push('🌱 دوست کوچک گیاهان');if(state.done.includes('mix'))badges.push('🔎 نشان کارآگاه مخلوط‌ها');if(state.done.includes('rainbow'))badges.push('🌈 نشان کاوشگر نور');if(state.done.includes('earth'))badges.push('🌍 کاوشگر زمین');if(state.done.includes('game'))badges.push('🧩 نشان حل معما');if(state.done.includes('read'))badges.push('📚 نشان کتاب‌خوان');if(state.reports.length)badges.push('📒 نشان ثبت‌کننده پژوهش');if(state.team)badges.push('🤝 نشان همکار گروهی');if(state.score>=50)badges.push('🌟 نشان پشتکار');
+ const badges=[];if(state.done.includes('mission'))badges.push('🔬 نشان پرسشگر');if(state.done.includes('lab'))badges.push('🧪 نشان کاوشگر');if(state.done.includes('seed'))badges.push('🌱 دوست کوچک گیاهان');if(state.done.includes('magnet'))badges.push('🧲 کاوشگر آهن‌ربا');if(state.done.includes('mix'))badges.push('🔎 نشان کارآگاه مخلوط‌ها');if(state.done.includes('rainbow'))badges.push('🌈 نشان کاوشگر نور');if(state.done.includes('earth'))badges.push('🌍 کاوشگر زمین');if(state.done.includes('game'))badges.push('🧩 نشان حل معما');if(state.done.includes('read'))badges.push('📚 نشان کتاب‌خوان');if(state.reports.length)badges.push('📒 نشان ثبت‌کننده پژوهش');if(state.team)badges.push('🤝 نشان همکار گروهی');if(state.score>=50)badges.push('🌟 نشان پشتکار');
  $('badgeList').innerHTML=badges.length?badges.map(x=>`<span class="badgeItem">${x}</span>`).join(''):'<span class="badgeItem">🌱 اولین نشان در انتظار توست.</span>';
  $('achievementMessage').textContent=`تا اینجا ${fa(state.reports.length)} گزارش پژوهشی ذخیره کرده‌ای. هر تلاش و پرسش ارزشمند است.`;
  $('reportList').innerHTML=state.reports.length?state.reports.map(r=>`<div class="reportItem"><b>${escapeHTML(r.title||'گزارش بدون عنوان')}</b><div class="note">${escapeHTML(r.date||'')}</div><div class="toolbar noPrint"><button class="btn secondary small" onclick="editReport('${r.id}')">ویرایش</button><button class="btn light small" onclick="printReport('${r.id}')">چاپ / PDF</button><button class="btn danger small" onclick="deleteReport('${r.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز گزارشی ثبت نکرده‌ای.</div>';
@@ -449,14 +510,16 @@ function answerLab(i){const l=labs[labIndex%labs.length];const bs=$('labAnswers'
 function renderGradeMission(){
  const g=state.grade;
  const isGradeOne=g==='اول';
+ const isGradeTwo=g==='دوم';
  const isGradeFour=g==='چهارم';
  const isGradeFive=g==='پنجم';
  const isGradeSix=g==='ششم';
  $('gradeOneMission').classList.toggle('hidden',!isGradeOne);
+ $('gradeTwoMission').classList.toggle('hidden',!isGradeTwo);
  $('gradeFourMission').classList.toggle('hidden',!isGradeFour);
  $('gradeFiveMission').classList.toggle('hidden',!isGradeFive);
  $('gradeSixMission').classList.toggle('hidden',!isGradeSix);
- $('otherGradeMission').classList.toggle('hidden',isGradeOne||isGradeFour||isGradeFive||isGradeSix);
+ $('otherGradeMission').classList.toggle('hidden',isGradeOne||isGradeTwo||isGradeFour||isGradeFive||isGradeSix);
 }
 
 let seedStageIndex=1;
@@ -535,6 +598,88 @@ function resetSeedMission(){
  $('seedObservationFeedback').textContent='';
  $('seedWaterFeedback').textContent='';
  $('seedWaterAnswers').querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+}
+
+let magnetPredictionSet=new Set();
+let magnetObservedList=[];
+let magnetQuestionIndex=-1;
+function toggleMagnetPrediction(btn){
+ const val=btn.dataset.value||'';
+ if(magnetPredictionSet.has(val)){magnetPredictionSet.delete(val);btn.classList.remove('selected');}
+ else{magnetPredictionSet.add(val);btn.classList.add('selected');}
+ $('magnetPredictionFeedback').textContent=magnetPredictionSet.size?`${fa(magnetPredictionSet.size)} مورد انتخاب کردی. حالا دلیلت را بنویس.`:'';
+}
+function observeMagnetItem(btn){
+ const item=btn.dataset.item||'';
+ const attracted=btn.dataset.attracted==='true';
+ if(!magnetObservedList.includes(item))magnetObservedList.push(item);
+ btn.classList.add(attracted?'attracted':'notAttracted');
+ btn.disabled=true;
+ const fb=$('magnetObservationFeedback');
+ if(attracted) fb.textContent=`✅ ${item} جذب آهن‌ربا می‌شود!`;
+ else fb.textContent=`❌ ${item} جذب آهن‌ربا نمی‌شود.`;
+ if(magnetObservedList.length>=5){
+  fb.textContent='آفرین! همه وسایل را بررسی کردی. حالا به پرسش بعدی جواب بده.';
+ }
+}
+function answerMagnetQuestion(i){
+ const btns=$('magnetQuestionAnswers').querySelectorAll('button');
+ btns.forEach(b=>b.classList.remove('correct','wrong'));
+ if(i===0){
+  btns.forEach(b=>b.disabled=true);
+  btns[0].classList.add('correct');
+  magnetQuestionIndex=0;
+  $('magnetQuestionFeedback').textContent='آفرین! گیره کاغذ آهنی جذب آهن‌ربا می‌شود.';
+ } else {
+  btns[i].classList.add('wrong');
+  magnetQuestionIndex=i;
+  $('magnetQuestionFeedback').textContent='خوب فکر کردی! دوباره فکر کن: کدام وسیله از آهن ساخته شده است؟';
+ }
+}
+function saveMagnetMission(){
+ if(magnetPredictionSet.size===0){$('magnetObservationFeedback').textContent='اول پیش‌بینی‌ات را انتخاب کن.';return}
+ if(magnetObservedList.length<5){$('magnetObservationFeedback').textContent='اول هر ۵ وسیله را مشاهده کن.';return}
+ if(magnetQuestionIndex<0){$('magnetQuestionFeedback').textContent='به پرسش تعاملی جواب بده.';return}
+ const reason=$('magnetReason').value.trim();
+ const conclusion=$('magnetConclusion').value.trim();
+ if(!conclusion){$('magnetObservationFeedback').textContent='جمله نتیجه‌گیری را کامل کن.';return}
+ const obsSummary=magnetObservedList.map(it=>{
+  const attracted=['گیره کاغذ آهنی','میخ آهنی'].includes(it);
+  return `${it}: ${attracted?'جذب می‌شود':'جذب نمی‌شود'}`;
+ }).join(' | ');
+ const predictionArr=Array.from(magnetPredictionSet);
+ const item={
+  id:'magnet'+Date.now(),
+  title:'مأموریت راز آهن‌ربا',
+  goal:'آشنایی با خاصیت جذب‌کنندگی آهن‌ربا و تشخیص تفاوت اجسام آهنی و غیرفلزی.',
+  question:'آهن‌ربا کدام وسیله‌ها را جذب می‌کند؟',
+  method:'در این فعالیت، آهن‌ربا را به چند وسیله نزدیک کردم و نتیجه را به‌صورت ذهنی مشاهده کردم.',
+  materials:'گیره کاغذ آهنی، میخ آهنی، پاک‌کن، تکه چوب، تکه پلاستیک؛ فعالیت به‌صورت شبیه‌سازی ذهنی انجام شد.',
+  result:'پیش‌بینی من: '+predictionArr.join('، ')+'\nدلیل من: '+(reason||'ثبت نشده')+'\nوسایل مشاهده‌شده: '+obsSummary+'\nنتیجه‌گیری من: '+conclusion,
+  date:new Date().toLocaleDateString('fa-IR')
+ };
+ state.reports.unshift(item);
+ const firstTime=!state.done.includes('magnet');
+ if(firstTime){state.done.push('magnet');state.score+=10;}
+ persist();
+ if(firstTime){
+  $('magnetObservationFeedback').textContent='گزارشت ذخیره شد و ۱۰ امتیاز گرفتی! نشان «🧲 کاوشگر آهن‌ربا» را هم گرفتی.';
+ } else {
+  $('magnetObservationFeedback').textContent='گزارشت ذخیره شد.';
+ }
+}
+function resetMagnetMission(){
+ magnetPredictionSet=new Set();
+ magnetObservedList=[];
+ magnetQuestionIndex=-1;
+ document.querySelectorAll('#magnetPredictionChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
+ document.querySelectorAll('#magnetObservationItems .magnetItem').forEach(x=>{x.classList.remove('attracted','notAttracted');x.disabled=false});
+ $('magnetReason').value='';
+ $('magnetConclusion').value='';
+ $('magnetPredictionFeedback').textContent='';
+ $('magnetObservationFeedback').textContent='';
+ $('magnetQuestionFeedback').textContent='';
+ $('magnetQuestionAnswers').querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
 }
 
 function chooseMixObservation(btn){
