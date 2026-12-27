@@ -130,6 +130,39 @@
     </div>
     <div class="safe">این بخش یک شبیه‌سازی ذهنی است. اگر خواستی آزمایش واقعی انجام بدهی، فقط با اجازه و همراهی معلم یا بزرگ‌تر و با مواد ساده و بی‌خطر کار کن؛ هیچ ماده‌ای را نچش.</div>
   </div>
+  <div class="missionBox hidden" id="gradeFiveMission">
+    <span class="stepTag">مأموریت ویژه پایه پنجم · ۱</span>
+    <h3>🌈 راز رنگین‌کمان</h3>
+    <p><b>پیام اندیشک:</b> آیا می‌دانی نور سفید خورشید از چه رنگ‌هایی ساخته شده است؟ بیا با یک شبیه‌سازی ذهنی بررسی کنیم که منشور با نور سفید چه می‌کند و قطره‌های آب چگونه رنگین‌کمان را می‌سازند.</p>
+    <div class="story"><b>هدف یادگیری</b><p>آشنایی با تجزیه نور سفید به رنگ‌های گوناگون توسط منشور و نقش قطره‌های آب در شکل‌گیری رنگین‌کمان طبیعی.</p></div>
+    <span class="stepTag">گام اول · پیش‌بینی</span>
+    <label class="label" for="rainbowHypothesis">فکر می‌کنی وقتی نور سفید از یک منشور عبور کند، چه اتفاقی می‌افتد؟</label>
+    <select class="select" id="rainbowHypothesis">
+      <option value="">یک پیش‌بینی انتخاب کن</option>
+      <option value="نور سفید بدون تغییر عبور می‌کند.">نور سفید بدون تغییر عبور می‌کند.</option>
+      <option value="نور سفید به رنگ‌های گوناگون تجزیه می‌شود.">نور سفید به رنگ‌های گوناگون تجزیه می‌شود.</option>
+      <option value="نور کاملاً ناپدید می‌شود.">نور کاملاً ناپدید می‌شود.</option>
+    </select>
+    <label class="label" for="rainbowReason">چرا این پیش‌بینی را انتخاب کردی؟</label>
+    <textarea class="area" id="rainbowReason" maxlength="500" placeholder="فکر می‌کنم... چون..."></textarea>
+    <span class="stepTag">گام دوم · مشاهده شبیه‌سازی</span>
+    <p>تصور کن نور سفید از یک منشور شفاف عبور کرده و روی سطح سفیدی افتاده است. کدام مشاهده را ثبت می‌کنی؟</p>
+    <div id="rainbowObservationChoices">
+      <button type="button" class="observationChoice" data-value="نور سفید به رنگ‌های گوناگون تجزیه می‌شود." onclick="chooseRainbowObservation(this)">نور سفید به رنگ‌های گوناگون تجزیه می‌شود.</button>
+      <button type="button" class="observationChoice" data-value="نور به صدا تبدیل می‌شود." onclick="chooseRainbowObservation(this)">نور به صدا تبدیل می‌شود.</button>
+      <button type="button" class="observationChoice" data-value="منشور نور را به آب تبدیل می‌کند." onclick="chooseRainbowObservation(this)">منشور نور را به آب تبدیل می‌کند.</button>
+    </div>
+    <input type="hidden" id="rainbowObservation">
+    <div class="feedback" id="rainbowFeedback" aria-live="polite"></div>
+    <span class="stepTag">گام سوم · نتیجه‌گیری</span>
+    <label class="label" for="rainbowConclusion">از این مشاهده چه نتیجه‌ای می‌گیری؟</label>
+    <textarea class="area" id="rainbowConclusion" maxlength="700" placeholder="نتیجه می‌گیرم که..."></textarea>
+    <div class="toolbar">
+      <button class="btn" type="button" onclick="saveRainbowMission()">ثبت در دفتر پژوهش</button>
+      <button class="btn secondary small" type="button" onclick="resetRainbowMission()">شروع دوباره</button>
+    </div>
+    <div class="safe">این بخش یک شبیه‌سازی ذهنی است. برای دیدن رنگین‌کمان واقعی هرگز مستقیم به خورشید یا منبع نور شدید نگاه نکن؛ فقط با راهنمایی معلم یا بزرگ‌تر و از فاصله امن مشاهده کن.</div>
+  </div>
   <div class="safe hidden" id="otherGradeMission">مأموریت‌های تخصصی این پایه در حال آماده‌سازی‌اند. فعلاً می‌توانی از فعالیت‌های عمومی آزمایشگاه استفاده کنی.</div>
   <div class="safe">فعالیت‌های این بخش آموزشی‌اند و برای انجام آزمایش واقعی باید از معلم یا بزرگ‌تر کمک بگیری.</div>
 </section>
@@ -277,7 +310,7 @@ function render(){
  $('gradeHome').textContent=state.grade?`پایه ${state.grade} ابتدایی`:'پایه انتخاب نشده';
  $('profileSummary').textContent=state.name?`${state.name} | پایه ${state.grade}`:'نام مستعار و پایه‌ات را انتخاب کن.';
  $('studentName').value=state.name||'';$('grade').value=state.grade||'چهارم';
- const badges=[];if(state.done.includes('mission'))badges.push('🔬 نشان پرسشگر');if(state.done.includes('lab'))badges.push('🧪 نشان کاوشگر');if(state.done.includes('mix'))badges.push('🔎 نشان کارآگاه مخلوط‌ها');if(state.done.includes('game'))badges.push('🧩 نشان حل معما');if(state.done.includes('read'))badges.push('📚 نشان کتاب‌خوان');if(state.reports.length)badges.push('📒 نشان ثبت‌کننده پژوهش');if(state.team)badges.push('🤝 نشان همکار گروهی');if(state.score>=50)badges.push('🌟 نشان پشتکار');
+ const badges=[];if(state.done.includes('mission'))badges.push('🔬 نشان پرسشگر');if(state.done.includes('lab'))badges.push('🧪 نشان کاوشگر');if(state.done.includes('mix'))badges.push('🔎 نشان کارآگاه مخلوط‌ها');if(state.done.includes('rainbow'))badges.push('🌈 نشان کاوشگر نور');if(state.done.includes('game'))badges.push('🧩 نشان حل معما');if(state.done.includes('read'))badges.push('📚 نشان کتاب‌خوان');if(state.reports.length)badges.push('📒 نشان ثبت‌کننده پژوهش');if(state.team)badges.push('🤝 نشان همکار گروهی');if(state.score>=50)badges.push('🌟 نشان پشتکار');
  $('badgeList').innerHTML=badges.length?badges.map(x=>`<span class="badgeItem">${x}</span>`).join(''):'<span class="badgeItem">🌱 اولین نشان در انتظار توست.</span>';
  $('achievementMessage').textContent=`تا اینجا ${fa(state.reports.length)} گزارش پژوهشی ذخیره کرده‌ای. هر تلاش و پرسش ارزشمند است.`;
  $('reportList').innerHTML=state.reports.length?state.reports.map(r=>`<div class="reportItem"><b>${escapeHTML(r.title||'گزارش بدون عنوان')}</b><div class="note">${escapeHTML(r.date||'')}</div><div class="toolbar noPrint"><button class="btn secondary small" onclick="editReport('${r.id}')">ویرایش</button><button class="btn light small" onclick="printReport('${r.id}')">چاپ / PDF</button><button class="btn danger small" onclick="deleteReport('${r.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز گزارشی ثبت نکرده‌ای.</div>';
@@ -310,8 +343,10 @@ function answerLab(i){const l=labs[labIndex%labs.length];const bs=$('labAnswers'
 
 function renderGradeMission(){
  const isGradeFour=state.grade==='چهارم';
+ const isGradeFive=state.grade==='پنجم';
  $('gradeFourMission').classList.toggle('hidden',!isGradeFour);
- $('otherGradeMission').classList.toggle('hidden',isGradeFour);
+ $('gradeFiveMission').classList.toggle('hidden',!isGradeFive);
+ $('otherGradeMission').classList.toggle('hidden',isGradeFour||isGradeFive);
 }
 function chooseMixObservation(btn){
  document.querySelectorAll('#mixObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
@@ -356,6 +391,51 @@ function resetMixMission(){
  ['mixHypothesis','mixReason','mixObservation','mixConclusion'].forEach(id=>$(id).value='');
  document.querySelectorAll('#mixObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
  $('mixFeedback').textContent='مأموریت برای یک تلاش تازه آماده است.';
+}
+
+function chooseRainbowObservation(btn){
+ document.querySelectorAll('#rainbowObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
+ btn.classList.add('selected');
+ $('rainbowObservation').value=btn.dataset.value||'';
+ $('rainbowFeedback').textContent='مشاهده‌ات ثبت شد. حالا آن را با پیش‌بینی خود مقایسه کن.';
+}
+function checkRainbowObservation(){
+ const observation=$('rainbowObservation').value;
+ if(!observation){$('rainbowFeedback').textContent='ابتدا یکی از مشاهده‌ها را انتخاب کن.';return false}
+ if(observation==='نور سفید به رنگ‌های گوناگون تجزیه می‌شود.'){
+  $('rainbowFeedback').textContent='آفرین! نور سفید از رنگ‌های گوناگون ساخته شده است و منشور آن را به رنگ‌های مختلف تجزیه می‌کند؛ قطره‌های آب نیز می‌توانند مانند منشور عمل کنند و رنگین‌کمان بسازند.';
+  if(!state.done.includes('rainbow')){state.done.push('rainbow');state.score+=10;persist()}
+  return true;
+ }
+ $('rainbowFeedback').textContent='خوب فکر کردی. دوباره به این نکته توجه کن: آیا نور سفید واقعاً ناپدید می‌شود یا به رنگ‌های گوناگون تجزیه می‌شود؟';
+ return false;
+}
+function saveRainbowMission(){
+ const hypothesis=$('rainbowHypothesis').value;
+ const observation=$('rainbowObservation').value;
+ const reason=$('rainbowReason').value.trim();
+ const conclusion=$('rainbowConclusion').value.trim();
+ if(!hypothesis){$('rainbowFeedback').textContent='ابتدا پیش‌بینی خودت را انتخاب کن.';return}
+ if(!observation){$('rainbowFeedback').textContent='ابتدا مشاهده شبیه‌سازی را انتخاب کن.';return}
+ if(!conclusion){$('rainbowFeedback').textContent='نتیجه‌گیری خودت را بنویس.';return}
+ checkRainbowObservation();
+ const item={
+  id:'rainbow'+Date.now(),title:'مأموریت راز رنگین‌کمان',
+  goal:'آشنایی با تجزیه نور سفید به رنگ‌های گوناگون توسط منشور و نقش قطره‌های آب در شکل‌گیری رنگین‌کمان طبیعی.',
+  question:'اگر نور سفید از یک منشور عبور کند، چه اتفاقی می‌افتد؟',
+  method:'در این فعالیت، عبور نور سفید از منشور و تشکیل رنگین‌کمان را به‌صورت ذهنی شبیه‌سازی و مشاهده کردم.',
+  materials:'تصور یک منشور شفاف، نور سفید و سطح سفید؛ فعالیت به‌صورت شبیه‌سازی ذهنی انجام شد.',
+  result:'پیش‌بینی من: '+hypothesis+'\nدلیل من: '+(reason||'ثبت نشده')+'\nمشاهده من: '+observation+'\nنتیجه‌گیری من: '+conclusion,
+  date:new Date().toLocaleDateString('fa-IR')
+ };
+ state.reports.unshift(item);
+ persist();
+ $('rainbowFeedback').textContent='گزارشت در دفتر پژوهش ذخیره شد. می‌توانی آن را در بخش دفتر پژوهش ویرایش یا چاپ کنی.';
+}
+function resetRainbowMission(){
+ ['rainbowHypothesis','rainbowReason','rainbowObservation','rainbowConclusion'].forEach(id=>$(id).value='');
+ document.querySelectorAll('#rainbowObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
+ $('rainbowFeedback').textContent='مأموریت برای یک تلاش تازه آماده است.';
 }
 
 const games=[
