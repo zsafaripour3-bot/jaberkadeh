@@ -163,6 +163,53 @@
     </div>
     <div class="safe">این بخش یک شبیه‌سازی ذهنی است. برای دیدن رنگین‌کمان واقعی هرگز مستقیم به خورشید یا منبع نور شدید نگاه نکن؛ فقط با راهنمایی معلم یا بزرگ‌تر و از فاصله امن مشاهده کن.</div>
   </div>
+  <div class="missionBox hidden" id="gradeSixMission">
+    <span class="stepTag">مأموریت ویژه پایه ششم · ۱</span>
+    <h3>🌍 رازهای زمین پویا</h3>
+    <p><b>پیام اندیشک:</b> آیا می‌دانی سطح زمین همیشه ثابت نیست؟ بیا با هم کشف کنیم چرا زمین‌لرزه و آتشفشان رخ می‌دهند!</p>
+    <div class="story"><b>هدف یادگیری</b><p>آشنایی با ساختار درونی زمین، حرکت ورقه‌های سنگ‌کره و ارتباط این حرکت‌ها با پدیده‌هایی مانند زمین‌لرزه و آتشفشان.</p></div>
+    <span class="stepTag">گام اول · پیش‌بینی</span>
+    <label class="label" for="earthHypothesis">به نظرت چرا سطح زمین در طول زمان تغییر می‌کند؟</label>
+    <select class="select" id="earthHypothesis" onchange="toggleEarthCustomPrediction()">
+      <option value="">یک پیش‌بینی انتخاب کن</option>
+      <option value="زمین‌لرزه‌ها و آتشفشان‌ها سطح زمین را تغییر می‌دهند.">زمین‌لرزه‌ها و آتشفشان‌ها سطح زمین را تغییر می‌دهند.</option>
+      <option value="حرکت ورقه‌های سنگ‌کره باعث تغییر سطح زمین می‌شود.">حرکت ورقه‌های سنگ‌کره باعث تغییر سطح زمین می‌شود.</option>
+      <option value="آب و باد به‌آرامی سطح زمین را تغییر می‌دهند.">آب و باد به‌آرامی سطح زمین را تغییر می‌دهند.</option>
+      <option value="__custom__">پیش‌بینی خودم را می‌نویسم</option>
+    </select>
+    <div class="hidden" id="earthCustomPredictionWrap">
+      <label class="label" for="earthCustomPrediction">پیش‌بینی خودم</label>
+      <textarea class="area" id="earthCustomPrediction" maxlength="500" placeholder="فکر می‌کنم سطح زمین تغییر می‌کند چون..."></textarea>
+    </div>
+    <label class="label" for="earthReason">چرا این پیش‌بینی را انتخاب کردی؟</label>
+    <textarea class="area" id="earthReason" maxlength="500" placeholder="فکر می‌کنم... چون..."></textarea>
+    <span class="stepTag">گام دوم · مشاهده شبیه‌سازی</span>
+    <p>تصور کن در یک شبیه‌سازی آموزشی، ورقه‌های سنگ‌کره زمین را می‌بینی که آرام حرکت می‌کنند. کدام حالت را مشاهده می‌کنی؟</p>
+    <div id="earthObservationChoices">
+      <button type="button" class="observationChoice" data-value="ورقه‌ها از هم دور می‌شوند." onclick="chooseEarthObservation(this)">ورقه‌ها از هم دور می‌شوند.</button>
+      <button type="button" class="observationChoice" data-value="ورقه‌ها به هم نزدیک می‌شوند." onclick="chooseEarthObservation(this)">ورقه‌ها به هم نزدیک می‌شوند.</button>
+      <button type="button" class="observationChoice" data-value="ورقه‌ها در کنار هم می‌لغزند." onclick="chooseEarthObservation(this)">ورقه‌ها در کنار هم می‌لغزند.</button>
+    </div>
+    <input type="hidden" id="earthObservation">
+    <div class="feedback" id="earthObservationFeedback" aria-live="polite"></div>
+    <div class="story hidden" id="earthObservationExplain"></div>
+    <span class="stepTag">گام سوم · کشف علمی</span>
+    <p><b>پرسش تعاملی:</b> حرکت ورقه‌های سنگ‌کره می‌تواند باعث چه پدیده‌هایی شود؟</p>
+    <div class="answers" id="earthDiscoveryAnswers">
+      <button class="answer" onclick="answerEarthDiscovery(0)">زمین‌لرزه و آتشفشان</button>
+      <button class="answer" onclick="answerEarthDiscovery(1)">بارش باران</button>
+      <button class="answer" onclick="answerEarthDiscovery(2)">تشکیل ابرها</button>
+    </div>
+    <div class="feedback" id="earthDiscoveryFeedback" aria-live="polite"></div>
+    <span class="stepTag">گام چهارم · نتیجه‌گیری</span>
+    <label class="label" for="earthConclusion">از این مشاهده چه نتیجه‌ای می‌گیری؟</label>
+    <textarea class="area" id="earthConclusion" maxlength="700" placeholder="نتیجه می‌گیرم که..."></textarea>
+    <div class="toolbar">
+      <button class="btn" type="button" onclick="saveEarthMission()">ثبت در دفتر پژوهش</button>
+      <button class="btn secondary small" type="button" onclick="resetEarthMission()">شروع دوباره</button>
+    </div>
+    <div class="safe">این بخش یک شبیه‌سازی ذهنی است. هرگز به‌تنهایی و بدون راهنمایی معلم یا بزرگ‌تر به مناطق آتشفشانی یا مکان‌های خطرناک نزدیک نشو و به مواد مذاب نزدیک نشو.</div>
+  </div>
   <div class="safe hidden" id="otherGradeMission">مأموریت‌های تخصصی این پایه در حال آماده‌سازی‌اند. فعلاً می‌توانی از فعالیت‌های عمومی آزمایشگاه استفاده کنی.</div>
   <div class="safe">فعالیت‌های این بخش آموزشی‌اند و برای انجام آزمایش واقعی باید از معلم یا بزرگ‌تر کمک بگیری.</div>
 </section>
@@ -310,7 +357,7 @@ function render(){
  $('gradeHome').textContent=state.grade?`پایه ${state.grade} ابتدایی`:'پایه انتخاب نشده';
  $('profileSummary').textContent=state.name?`${state.name} | پایه ${state.grade}`:'نام مستعار و پایه‌ات را انتخاب کن.';
  $('studentName').value=state.name||'';$('grade').value=state.grade||'چهارم';
- const badges=[];if(state.done.includes('mission'))badges.push('🔬 نشان پرسشگر');if(state.done.includes('lab'))badges.push('🧪 نشان کاوشگر');if(state.done.includes('mix'))badges.push('🔎 نشان کارآگاه مخلوط‌ها');if(state.done.includes('rainbow'))badges.push('🌈 نشان کاوشگر نور');if(state.done.includes('game'))badges.push('🧩 نشان حل معما');if(state.done.includes('read'))badges.push('📚 نشان کتاب‌خوان');if(state.reports.length)badges.push('📒 نشان ثبت‌کننده پژوهش');if(state.team)badges.push('🤝 نشان همکار گروهی');if(state.score>=50)badges.push('🌟 نشان پشتکار');
+ const badges=[];if(state.done.includes('mission'))badges.push('🔬 نشان پرسشگر');if(state.done.includes('lab'))badges.push('🧪 نشان کاوشگر');if(state.done.includes('mix'))badges.push('🔎 نشان کارآگاه مخلوط‌ها');if(state.done.includes('rainbow'))badges.push('🌈 نشان کاوشگر نور');if(state.done.includes('earth'))badges.push('🌍 کاوشگر زمین');if(state.done.includes('game'))badges.push('🧩 نشان حل معما');if(state.done.includes('read'))badges.push('📚 نشان کتاب‌خوان');if(state.reports.length)badges.push('📒 نشان ثبت‌کننده پژوهش');if(state.team)badges.push('🤝 نشان همکار گروهی');if(state.score>=50)badges.push('🌟 نشان پشتکار');
  $('badgeList').innerHTML=badges.length?badges.map(x=>`<span class="badgeItem">${x}</span>`).join(''):'<span class="badgeItem">🌱 اولین نشان در انتظار توست.</span>';
  $('achievementMessage').textContent=`تا اینجا ${fa(state.reports.length)} گزارش پژوهشی ذخیره کرده‌ای. هر تلاش و پرسش ارزشمند است.`;
  $('reportList').innerHTML=state.reports.length?state.reports.map(r=>`<div class="reportItem"><b>${escapeHTML(r.title||'گزارش بدون عنوان')}</b><div class="note">${escapeHTML(r.date||'')}</div><div class="toolbar noPrint"><button class="btn secondary small" onclick="editReport('${r.id}')">ویرایش</button><button class="btn light small" onclick="printReport('${r.id}')">چاپ / PDF</button><button class="btn danger small" onclick="deleteReport('${r.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز گزارشی ثبت نکرده‌ای.</div>';
@@ -344,9 +391,11 @@ function answerLab(i){const l=labs[labIndex%labs.length];const bs=$('labAnswers'
 function renderGradeMission(){
  const isGradeFour=state.grade==='چهارم';
  const isGradeFive=state.grade==='پنجم';
+ const isGradeSix=state.grade==='ششم';
  $('gradeFourMission').classList.toggle('hidden',!isGradeFour);
  $('gradeFiveMission').classList.toggle('hidden',!isGradeFive);
- $('otherGradeMission').classList.toggle('hidden',isGradeFour||isGradeFive);
+ $('gradeSixMission').classList.toggle('hidden',!isGradeSix);
+ $('otherGradeMission').classList.toggle('hidden',isGradeFour||isGradeFive||isGradeSix);
 }
 function chooseMixObservation(btn){
  document.querySelectorAll('#mixObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
@@ -436,6 +485,87 @@ function resetRainbowMission(){
  ['rainbowHypothesis','rainbowReason','rainbowObservation','rainbowConclusion'].forEach(id=>$(id).value='');
  document.querySelectorAll('#rainbowObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
  $('rainbowFeedback').textContent='مأموریت برای یک تلاش تازه آماده است.';
+}
+
+let earthDiscoveryIndex=-1;
+function toggleEarthCustomPrediction(){
+ const sel=$('earthHypothesis').value;
+ $('earthCustomPredictionWrap').classList.toggle('hidden',sel!=='__custom__');
+}
+function chooseEarthObservation(btn){
+ document.querySelectorAll('#earthObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
+ btn.classList.add('selected');
+ const val=btn.dataset.value||'';
+ $('earthObservation').value=val;
+ const explain={
+  'ورقه‌ها از هم دور می‌شوند.':'وقتی ورقه‌ها از هم دور می‌شوند، شکاف‌هایی ایجاد می‌شود و گاهی ماگما از درون زمین بالا می‌آید؛ این کار می‌تواند آتشفشان یا پشته‌های اقیانوسی بسازد.',
+  'ورقه‌ها به هم نزدیک می‌شوند.':'وقتی ورقه‌ها به هم نزدیک می‌شوند، یکی زیر دیگری می‌رود؛ این کار می‌تواند کوه‌ها، زمین‌لرزه و آتشفشان ایجاد کند.',
+  'ورقه‌ها در کنار هم می‌لغزند.':'وقتی ورقه‌ها در کنار هم می‌لغزند، انرژی در امتداد شکاف جمع می‌شود و ناگهان آزاد می‌شود؛ نتیجه آن زمین‌لرزه است.'
+ };
+ const box=$('earthObservationExplain');
+ box.textContent=explain[val]||'';
+ box.classList.toggle('hidden',!explain[val]);
+ $('earthObservationFeedback').textContent='مشاهده‌ات ثبت شد. توضیح آموزشی را بخوان و با پیش‌بینی خود مقایسه کن.';
+}
+function answerEarthDiscovery(i){
+ const btns=$('earthDiscoveryAnswers').querySelectorAll('button');
+ btns.forEach(b=>b.classList.remove('correct','wrong'));
+ if(i===0){
+  btns.forEach(b=>b.disabled=true);
+  btns[i].classList.add('correct');
+  earthDiscoveryIndex=0;
+  $('earthDiscoveryFeedback').textContent='آفرین! حرکت ورقه‌های سنگ‌کره می‌تواند باعث زمین‌لرزه و آتشفشان شود.';
+ } else {
+  btns[i].classList.add('wrong');
+  earthDiscoveryIndex=i;
+  $('earthDiscoveryFeedback').textContent='خوب فکر کردی. دوباره به این نکته توجه کن: حرکت ورقه‌های سنگ‌کره چه پدیده‌ای را در سطح زمین ایجاد می‌کند؟';
+ }
+}
+function saveEarthMission(){
+ const hypo=$('earthHypothesis').value;
+ let prediction=hypo;
+ if(hypo==='__custom__'){
+  prediction=$('earthCustomPrediction').value.trim();
+  if(!prediction){$('earthObservationFeedback').textContent='لطفاً پیش‌بینی خودت را بنویس.';return}
+ }
+ if(!prediction){$('earthObservationFeedback').textContent='ابتدا پیش‌بینی خودت را انتخاب یا بنویس.';return}
+ const observation=$('earthObservation').value;
+ if(!observation){$('earthObservationFeedback').textContent='ابتدا یک مشاهده را انتخاب کن.';return}
+ const reason=$('earthReason').value.trim();
+ const conclusion=$('earthConclusion').value.trim();
+ if(!conclusion){$('earthObservationFeedback').textContent='نتیجه‌گیری خودت را بنویس.';return}
+ const discoveryCorrect=earthDiscoveryIndex===0;
+ if(discoveryCorrect&&!state.done.includes('earth')){
+  state.done.push('earth');
+  state.score+=10;
+ }
+ const item={
+  id:'earth'+Date.now(),title:'مأموریت رازهای زمین پویا',
+  goal:'آشنایی با ساختار درونی زمین، حرکت ورقه‌های سنگ‌کره و ارتباط این حرکت‌ها با پدیده‌هایی مانند زمین‌لرزه و آتشفشان.',
+  question:'چرا سطح زمین در طول زمان تغییر می‌کند؟',
+  method:'در این فعالیت، حرکت ورقه‌های سنگ‌کره را به‌صورت ذهنی شبیه‌سازی و مشاهده کردم و درباره پدیده‌های حاصل از آن فکر کردم.',
+  materials:'تصور یک شبیه‌سازی آموزشی از ورقه‌های سنگ‌کره؛ فعالیت به‌صورت شبیه‌سازی ذهنی انجام شد.',
+  result:'پیش‌بینی من: '+prediction+'\nدلیل من: '+(reason||'ثبت نشده')+'\nمشاهده من: '+observation+'\nنتیجه‌گیری من: '+conclusion,
+  date:new Date().toLocaleDateString('fa-IR')
+ };
+ state.reports.unshift(item);
+ persist();
+ if(discoveryCorrect){
+  $('earthDiscoveryFeedback').textContent='گزارشت در دفتر پژوهش ذخیره شد و نشان «🌍 کاوشگر زمین» را گرفتی!';
+ } else {
+  $('earthDiscoveryFeedback').textContent='گزارشت ذخیره شد. برای گرفتن نشان و امتیاز، پاسخ درست پرسش «کشف علمی» را انتخاب کن و دوباره ثبت کن.';
+ }
+}
+function resetEarthMission(){
+ ['earthHypothesis','earthCustomPrediction','earthReason','earthObservation','earthConclusion'].forEach(id=>$(id).value='');
+ document.querySelectorAll('#earthObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
+ $('earthObservationExplain').classList.add('hidden');
+ $('earthObservationExplain').textContent='';
+ $('earthCustomPredictionWrap').classList.add('hidden');
+ $('earthObservationFeedback').textContent='';
+ $('earthDiscoveryFeedback').textContent='';
+ $('earthDiscoveryAnswers').querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+ earthDiscoveryIndex=-1;
 }
 
 const games=[
