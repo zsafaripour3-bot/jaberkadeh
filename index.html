@@ -13,6 +13,12 @@
 .stepTag{display:inline-block;background:#e8f0ff;color:#2454a6;border-radius:99px;padding:3px 9px;font-size:10px;font-weight:bold;margin-bottom:6px}
 .observationChoice{display:block;width:100%;text-align:right;border:1px solid #d8e3f2;background:#fff;border-radius:12px;padding:10px;margin:7px 0;color:var(--ink)}
 .observationChoice.selected{border:2px solid var(--blue);background:#eef4ff}
+.seedStages{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.seedStage{background:linear-gradient(135deg,#effbf3,#fff8e7);border:2px solid #ccebd8;border-radius:18px;padding:14px;font-size:18px;font-weight:bold;text-align:center;color:#23613b;box-shadow:0 4px 12px #16834a22}
+.gradeOneBox .label{font-size:14px}
+.gradeOneBox .select,.gradeOneBox .area{font-size:15px;padding:12px}
+.gradeOneBox .answer{font-size:14px;padding:12px}
+.gradeOneBox .stepTag{font-size:11px;padding:4px 11px}
 
 @media(min-width:620px){.hero{min-height:220px;padding:26px}.hero h1{font-size:29px}.mascot{font-size:90px}.tile{min-height:125px;padding:17px}.grid{gap:13px}.panel{padding:19px}.app{padding-left:18px;padding-right:18px}}
 @media print{body{background:#fff}.top,.nav,.back,.noPrint,.footer{display:none!important}.app{padding:0;max-width:none}.panel{display:none!important}.panel.active{display:block!important;box-shadow:none;border:0}.printOnly{display:block!important}}
@@ -97,7 +103,59 @@
     <div class="feedback" id="labFeedback" aria-live="polite"></div>
   </div>
   <div class="story" id="labFact">در رنگ‌های نقاشی، ترکیب آبی و زرد معمولاً سبز می‌سازد.</div>
-  <div class="missionBox" id="gradeFourMission">
+
+  <div class="missionBox hidden gradeOneBox" id="gradeOneMission">
+    <span class="stepTag">مأموریت ویژه پایه اول · ۱</span>
+    <h3>🌱 سفر یک دانه</h3>
+    <p><b>پیام اندیشک:</b> سلام پژوهشگر کوچولو! تا حالا فکر کردی یک دانه کوچک چطور به یک گیاه زیبا تبدیل می‌شود؟ بیا با هم کشف کنیم!</p>
+    <div class="story"><b>داستان کوتاه</b><p>اندیشک یک دانه کوچک پیدا کرده و می‌خواهد بداند برای رشد کردن به چه چیزهایی نیاز دارد. بیا با هم به کشف پاسخ برویم!</p></div>
+    <div class="story"><b>هدف یادگیری</b><p>آشنایی با نیازهای اولیه گیاه برای رشد، شامل آب، نور و خاک مناسب.</p></div>
+
+    <span class="stepTag">گام اول · پیش‌بینی</span>
+    <label class="label" for="seedHypothesis">فکر می‌کنی یک دانه برای رشد کردن به چه چیزهایی نیاز دارد؟</label>
+    <select class="select" id="seedHypothesis">
+      <option value="">یک انتخاب کن</option>
+      <option value="آب و شرایط مناسب">آب و شرایط مناسب</option>
+      <option value="فقط سنگ">فقط سنگ</option>
+      <option value="تاریکی همیشگی و بدون آب">تاریکی همیشگی و بدون آب</option>
+    </select>
+    <label class="label" for="seedReason">چرا این را انتخاب کردی؟</label>
+    <textarea class="area" id="seedReason" maxlength="300" placeholder="فکر می‌کنم چون..."></textarea>
+
+    <span class="stepTag">گام دوم · مشاهده شبیه‌سازی</span>
+    <p>بیا مراحل رشد دانه را به ترتیب ببینیم! روی دکمه «مرحله بعد» بزن.</p>
+    <div id="seedStages" class="seedStages">
+      <div class="seedStage" data-step="1">🌰 دانه</div>
+      <div class="seedStage hidden" data-step="2">🌱 جوانه کوچک</div>
+      <div class="seedStage hidden" data-step="3">🌿 گیاه سبز</div>
+      <div class="seedStage hidden" data-step="4">🪴 گیاه رشدکرده</div>
+    </div>
+    <button type="button" class="btn secondary small" id="seedNextStageBtn" onclick="showNextSeedStage()">مرحله بعد</button>
+    <input type="hidden" id="seedObservation" value="">
+    <div class="feedback" id="seedObservationFeedback" aria-live="polite"></div>
+
+    <span class="stepTag">گام سوم · پرسش تعاملی</span>
+    <p><b>اگر به دانه آب نرسد، چه اتفاقی می‌افتد؟</b></p>
+    <div class="answers" id="seedWaterAnswers">
+      <button class="answer" onclick="answerSeedWater(0)">رشد آن با مشکل روبه‌رو می‌شود.</button>
+      <button class="answer" onclick="answerSeedWater(1)">سریع‌تر رشد می‌کند.</button>
+      <button class="answer" onclick="answerSeedWater(2)">به سنگ تبدیل می‌شود.</button>
+    </div>
+    <div class="feedback" id="seedWaterFeedback" aria-live="polite"></div>
+
+    <span class="stepTag">گام چهارم · نتیجه‌گیری</span>
+    <label class="label" for="seedConclusion">جمله را کامل کن:</label>
+    <p style="font-size:14px;color:var(--navy);font-weight:bold">امروز فهمیدم که یک دانه برای رشد کردن به ........ نیاز دارد.</p>
+    <textarea class="area" id="seedConclusion" maxlength="300" placeholder="مثلاً: آب، نور و خاک خوب"></textarea>
+
+    <div class="toolbar">
+      <button class="btn" type="button" onclick="saveSeedMission()">ثبت در دفتر پژوهش</button>
+      <button class="btn secondary small" type="button" onclick="resetSeedMission()">شروع دوباره</button>
+    </div>
+    <div class="safe">این بخش یک شبیه‌سازی ذهنی است. برای کاشتن دانه واقعی از معلم یا بزرگ‌تر کمک بگیر.</div>
+  </div>
+
+  <div class="missionBox hidden" id="gradeFourMission">
     <span class="stepTag">مأموریت ویژه پایه چهارم · ۱</span>
     <h3>🔎 کارآگاه مخلوط‌ها</h3>
     <p><b>پیام اندیشک:</b> اگر شن را با آب مخلوط کنیم، چه اتفاقی می‌افتد؟ آیا شن ناپدید می‌شود؟ بیا مثل یک پژوهشگر پیش‌بینی و مشاهده کنیم.</p>
@@ -357,7 +415,7 @@ function render(){
  $('gradeHome').textContent=state.grade?`پایه ${state.grade} ابتدایی`:'پایه انتخاب نشده';
  $('profileSummary').textContent=state.name?`${state.name} | پایه ${state.grade}`:'نام مستعار و پایه‌ات را انتخاب کن.';
  $('studentName').value=state.name||'';$('grade').value=state.grade||'چهارم';
- const badges=[];if(state.done.includes('mission'))badges.push('🔬 نشان پرسشگر');if(state.done.includes('lab'))badges.push('🧪 نشان کاوشگر');if(state.done.includes('mix'))badges.push('🔎 نشان کارآگاه مخلوط‌ها');if(state.done.includes('rainbow'))badges.push('🌈 نشان کاوشگر نور');if(state.done.includes('earth'))badges.push('🌍 کاوشگر زمین');if(state.done.includes('game'))badges.push('🧩 نشان حل معما');if(state.done.includes('read'))badges.push('📚 نشان کتاب‌خوان');if(state.reports.length)badges.push('📒 نشان ثبت‌کننده پژوهش');if(state.team)badges.push('🤝 نشان همکار گروهی');if(state.score>=50)badges.push('🌟 نشان پشتکار');
+ const badges=[];if(state.done.includes('mission'))badges.push('🔬 نشان پرسشگر');if(state.done.includes('lab'))badges.push('🧪 نشان کاوشگر');if(state.done.includes('seed'))badges.push('🌱 دوست کوچک گیاهان');if(state.done.includes('mix'))badges.push('🔎 نشان کارآگاه مخلوط‌ها');if(state.done.includes('rainbow'))badges.push('🌈 نشان کاوشگر نور');if(state.done.includes('earth'))badges.push('🌍 کاوشگر زمین');if(state.done.includes('game'))badges.push('🧩 نشان حل معما');if(state.done.includes('read'))badges.push('📚 نشان کتاب‌خوان');if(state.reports.length)badges.push('📒 نشان ثبت‌کننده پژوهش');if(state.team)badges.push('🤝 نشان همکار گروهی');if(state.score>=50)badges.push('🌟 نشان پشتکار');
  $('badgeList').innerHTML=badges.length?badges.map(x=>`<span class="badgeItem">${x}</span>`).join(''):'<span class="badgeItem">🌱 اولین نشان در انتظار توست.</span>';
  $('achievementMessage').textContent=`تا اینجا ${fa(state.reports.length)} گزارش پژوهشی ذخیره کرده‌ای. هر تلاش و پرسش ارزشمند است.`;
  $('reportList').innerHTML=state.reports.length?state.reports.map(r=>`<div class="reportItem"><b>${escapeHTML(r.title||'گزارش بدون عنوان')}</b><div class="note">${escapeHTML(r.date||'')}</div><div class="toolbar noPrint"><button class="btn secondary small" onclick="editReport('${r.id}')">ویرایش</button><button class="btn light small" onclick="printReport('${r.id}')">چاپ / PDF</button><button class="btn danger small" onclick="deleteReport('${r.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز گزارشی ثبت نکرده‌ای.</div>';
@@ -389,14 +447,96 @@ function renderLab(){const l=labs[labIndex%labs.length];$('labQuestion').textCon
 function answerLab(i){const l=labs[labIndex%labs.length];const bs=$('labAnswers').querySelectorAll('button');bs.forEach(b=>b.disabled=true);bs[i].classList.add(i===l.c?'correct':'wrong');$('labFeedback').textContent=i===l.c?l.why+' '+(state.done.includes('lab')?'':'۱۰ امتیاز گرفتی!'):'پاسخ درست: '+l.a[l.c]+'. '+l.why;if(i===l.c&&!state.done.includes('lab')){state.done.push('lab');state.score+=10;persist()}}
 
 function renderGradeMission(){
- const isGradeFour=state.grade==='چهارم';
- const isGradeFive=state.grade==='پنجم';
- const isGradeSix=state.grade==='ششم';
+ const g=state.grade;
+ const isGradeOne=g==='اول';
+ const isGradeFour=g==='چهارم';
+ const isGradeFive=g==='پنجم';
+ const isGradeSix=g==='ششم';
+ $('gradeOneMission').classList.toggle('hidden',!isGradeOne);
  $('gradeFourMission').classList.toggle('hidden',!isGradeFour);
  $('gradeFiveMission').classList.toggle('hidden',!isGradeFive);
  $('gradeSixMission').classList.toggle('hidden',!isGradeSix);
- $('otherGradeMission').classList.toggle('hidden',isGradeFour||isGradeFive||isGradeSix);
+ $('otherGradeMission').classList.toggle('hidden',isGradeOne||isGradeFour||isGradeFive||isGradeSix);
 }
+
+let seedStageIndex=1;
+let seedWaterIndex=-1;
+function showNextSeedStage(){
+ if(seedStageIndex>=4){$('seedNextStageBtn').disabled=true;return}
+ seedStageIndex++;
+ const box=document.querySelector(`#seedStages .seedStage[data-step="${seedStageIndex}"]`);
+ if(box){
+  box.classList.remove('hidden');
+  $('seedObservationFeedback').textContent=`مرحله ${fa(seedStageIndex)} را دیدی!`;
+ }
+ if(seedStageIndex>=4){
+  $('seedNextStageBtn').disabled=true;
+  $('seedObservation').value='دانه ← جوانه کوچک ← گیاه سبز ← گیاه رشدکرده';
+  $('seedObservationFeedback').textContent='آفرین! همه مراحل رشد دانه را دیدی.';
+ }
+}
+function answerSeedWater(i){
+ const btns=$('seedWaterAnswers').querySelectorAll('button');
+ btns.forEach(b=>b.classList.remove('correct','wrong'));
+ if(i===0){
+  btns.forEach(b=>b.disabled=true);
+  btns[0].classList.add('correct');
+  seedWaterIndex=0;
+  $('seedWaterFeedback').textContent='آفرین! اگر به دانه آب نرسد، رشد آن با مشکل روبه‌رو می‌شود.';
+ } else {
+  btns[i].classList.add('wrong');
+  seedWaterIndex=i;
+  $('seedWaterFeedback').textContent='خوب فکر کردی! دوباره فکر کن: دانه بدون آب چه می‌شود؟';
+ }
+}
+function saveSeedMission(){
+ const hypo=$('seedHypothesis').value;
+ const reason=$('seedReason').value.trim();
+ const observation=$('seedObservation').value;
+ const conclusion=$('seedConclusion').value.trim();
+ if(!hypo){$('seedObservationFeedback').textContent='اول پیش‌بینی‌ات را انتخاب کن.';return}
+ if(!observation){$('seedObservationFeedback').textContent='اول مراحل رشد دانه را ببین؛ روی دکمه «مرحله بعد» بزن.';return}
+ if(!conclusion){$('seedObservationFeedback').textContent='جمله آخر را کامل کن.';return}
+ const isCorrect=seedWaterIndex===0;
+ if(isCorrect&&!state.done.includes('seed')){
+  state.done.push('seed');
+  state.score+=10;
+ }
+ const item={
+  id:'seed'+Date.now(),
+  title:'مأموریت سفر یک دانه',
+  goal:'آشنایی با نیازهای اولیه گیاه برای رشد، شامل آب، نور و خاک مناسب.',
+  question:'یک دانه برای رشد کردن به چه چیزهایی نیاز دارد؟',
+  method:'در این فعالیت، مراحل رشد دانه را به‌صورت ذهنی شبیه‌سازی و مشاهده کردم.',
+  materials:'تصور یک دانه و مراحل رشد آن؛ فعالیت به‌صورت شبیه‌سازی ذهنی انجام شد.',
+  result:'پیش‌بینی من: '+hypo+'\nدلیل من: '+(reason||'ثبت نشده')+'\nمشاهده من: '+observation+'\nنتیجه‌گیری من: '+conclusion,
+  date:new Date().toLocaleDateString('fa-IR')
+ };
+ state.reports.unshift(item);
+ persist();
+ if(isCorrect){
+  $('seedObservationFeedback').textContent='گزارشت در دفتر پژوهش ذخیره شد و نشان «🌱 دوست کوچک گیاهان» را گرفتی!';
+ } else {
+  $('seedObservationFeedback').textContent='گزارشت ذخیره شد. برای گرفتن نشان، پاسخ درست پرسش «اگر به دانه آب نرسد...» را انتخاب کن و دوباره ثبت کن.';
+ }
+}
+function resetSeedMission(){
+ $('seedHypothesis').value='';
+ $('seedReason').value='';
+ $('seedObservation').value='';
+ $('seedConclusion').value='';
+ seedStageIndex=1;
+ seedWaterIndex=-1;
+ document.querySelectorAll('#seedStages .seedStage').forEach(el=>{
+  if(el.dataset.step==='1') el.classList.remove('hidden');
+  else el.classList.add('hidden');
+ });
+ $('seedNextStageBtn').disabled=false;
+ $('seedObservationFeedback').textContent='';
+ $('seedWaterFeedback').textContent='';
+ $('seedWaterAnswers').querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+}
+
 function chooseMixObservation(btn){
  document.querySelectorAll('#mixObservationChoices .observationChoice').forEach(x=>x.classList.remove('selected'));
  btn.classList.add('selected');
